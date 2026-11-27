@@ -1,0 +1,8 @@
+cat << 'EOF' > .gitignore
+.env
+.env.*
+*.log
+bin/
+obj/
+.DS_Store
+EOF
