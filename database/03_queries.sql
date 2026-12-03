@@ -1,0 +1,119 @@
+USE BeerMeUpDB;
+
+-- GET ALL BEERS: Overview list of all beers
+SELECT 
+    beer_id,
+    beer_name,
+    sort,
+    abv,
+    brewery_name,
+    brewery_country,
+    average_stars,
+    total_ratings
+FROM BeerOverview
+ORDER BY beer_name ASC, beer_id ASC
+LIMIT 10 OFFSET 0;
+
+
+-- SEARCH BEERS: By beer name, brewery, or sort (test with 'Brewski')
+SELECT 
+    beer_id,
+    beer_name,
+    sort,
+    abv,
+    brewery_name,
+    brewery_country,
+    average_stars,
+    total_ratings
+FROM BeerOverview
+WHERE beer_name LIKE CONCAT('%', 'Brewski', '%')
+   OR brewery_name LIKE CONCAT('%', 'Brewski', '%')
+   OR sort LIKE CONCAT('%', 'Brewski', '%')
+ORDER BY beer_name ASC, beer_id ASC
+LIMIT 10 OFFSET 0;
+
+
+-- GET SINGLE BEER + FLAVOURS: Beer details (test with beer_id = 21 / MangoFeber)
+SELECT
+    bo.beer_id,
+    bo.beer_name,
+    bo.sort,
+    bo.abv,
+    bo.brewery_name,
+    bo.brewery_country,
+    bo.average_stars,
+    bo.total_ratings,
+    fl.flavours
+FROM BeerOverview AS bo
+INNER JOIN BeerFlavourList AS fl ON bo.beer_id = fl.beer_id
+WHERE bo.beer_id = 21;
+
+
+-- GET REVIEWS FOR A BEER: Comments & scores (test with beer_id = 21)
+SELECT 
+    r.rating_id,
+    u.user_name,
+    r.score,
+    r.comment,
+    r.created_at
+FROM Rating AS r
+INNER JOIN BeerUser AS u ON r.user_id = u.user_id
+WHERE r.beer_id = 21
+ORDER BY r.created_at DESC, r.rating_id DESC
+LIMIT 5 OFFSET 0;
+
+
+-- GET ALL BREWERIES: Including breweries without beers
+SELECT 
+    br.brewery_id,
+    br.name AS brewery_name,
+    br.country,
+    COUNT(b.beer_id) AS total_beers
+FROM Brewery AS br
+LEFT JOIN Beer AS b ON br.brewery_id = b.brewery_id
+GROUP BY br.brewery_id, br.name, br.country
+ORDER BY br.name ASC;
+
+
+-- GET ALL FLAVOURS
+SELECT 
+    flavour_id,
+    name AS flavour_name
+FROM Flavour
+ORDER BY name ASC;
+
+
+-- GET TOP 5 BEERS: Ranked by average stars (requires at least 3 ratings)
+SELECT
+    beer_id,
+    beer_name,
+    sort,
+    abv,
+    brewery_name,
+    brewery_country,
+    average_stars,
+    total_ratings
+FROM BeerOverview
+WHERE total_ratings >= 3
+ORDER BY average_stars DESC, total_ratings DESC, beer_id ASC
+LIMIT 5 OFFSET 0;
+
+
+-- CREATE Rating: Add a new rating and comment
+INSERT INTO Rating (user_id, beer_id, score, comment)
+VALUES (11, 20, 5, 'Fresh and very sour!');
+
+
+-- UPDATE Rating: possible to edit users comment and rating
+UPDATE Rating
+SET score = 5,
+    comment = 'It is good, but the aftertaste was not really my favourite'
+WHERE rating_id = 5
+  AND user_id = 1;
+
+
+-- DELETE Rating: delete rating and the comment 
+DELETE FROM Rating
+WHERE rating_id = 5
+  AND user_id = 1;
+
