@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 USE BeerMeUpDB;
 
 -- All breweries exhibited at Brewskival 2024 in Helsingborg, Sweden.
