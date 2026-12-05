@@ -6,6 +6,6 @@ public class Brewery
 {
     public int BreweryId { get; set; }
     public string BreweryName { get; set; } = "";
-    public string BreweryCountry { get; set; } = "";
-    public int TotalBeers { get; set; }
+    public string Country { get; set; } = "";
+    public long TotalBeers { get; set; }
 }

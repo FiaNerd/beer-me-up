@@ -9,7 +9,7 @@ public class BeerOverview
     public string? Description { get; set; }
     public int BreweryId { get; set; }
     public string BreweryName { get; set; } = "";
-    public string BreweryCountry { get; set; } = "";
+    public string Country { get; set; } = "";
     public decimal AverageStars { get; set; }
     public long TotalRatings { get; set; }
 }
