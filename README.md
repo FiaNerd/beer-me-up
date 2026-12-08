@@ -45,8 +45,8 @@ erDiagram
         int rating_id PK
         int user_id FK
         int beer_id FK
-        int score
-        text comment
+        tinyint score "unsigned, 1-5"
+        varchar comment
         datetime created_at
     }
 ```
