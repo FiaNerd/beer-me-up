@@ -9,7 +9,8 @@ SELECT
     brewery_name,
     brewery_country,
     average_stars,
-    total_ratings
+    total_ratings,
+    total_reviews                                   
 FROM BeerOverview
 ORDER BY beer_name ASC, beer_id ASC
 LIMIT 10 OFFSET 0;
@@ -24,7 +25,8 @@ SELECT
     brewery_name,
     brewery_country,
     average_stars,
-    total_ratings
+    total_ratings,
+    total_reviews                                   
 FROM BeerOverview
 WHERE beer_name LIKE CONCAT('%', 'Brewski', '%')
    OR brewery_name LIKE CONCAT('%', 'Brewski', '%')
@@ -39,10 +41,12 @@ SELECT
     bo.beer_name,
     bo.sort,
     bo.abv,
+    bo.description,
     bo.brewery_name,
     bo.brewery_country,
     bo.average_stars,
     bo.total_ratings,
+    bo.total_reviews,                               
     fl.flavours
 FROM BeerOverview AS bo
 INNER JOIN BeerFlavourList AS fl ON bo.beer_id = fl.beer_id
@@ -92,11 +96,35 @@ SELECT
     brewery_name,
     brewery_country,
     average_stars,
-    total_ratings
+    total_ratings,
+    total_reviews                               
 FROM BeerOverview
 WHERE total_ratings >= 3
 ORDER BY average_stars DESC, total_ratings DESC, beer_id ASC
 LIMIT 5 OFFSET 0;
+
+
+-- REPORT: Overall rating statistics
+SELECT
+    COUNT(*)                AS total_ratings,
+    COUNT(comment)          AS total_reviews,
+    COUNT(DISTINCT user_id) AS users_who_rated,
+    COUNT(DISTINCT beer_id) AS beers_rated,
+    ROUND(AVG(score), 2)    AS average_score
+FROM Rating;
+
+
+-- REPORT: Average rating per brewery (only breweries with at least 3 ratings)
+SELECT
+    br.name AS brewery_name,
+    COUNT(r.rating_id)     AS total_ratings,
+    ROUND(AVG(r.score), 1) AS average_stars
+FROM Brewery AS br
+INNER JOIN Beer AS b   ON br.brewery_id = b.brewery_id
+INNER JOIN Rating AS r ON b.beer_id = r.beer_id
+GROUP BY br.brewery_id, br.name
+HAVING COUNT(r.rating_id) >= 3
+ORDER BY average_stars DESC;
 
 
 -- CREATE Rating: Add a new rating and comment
@@ -116,4 +144,3 @@ WHERE rating_id = 5
 DELETE FROM Rating
 WHERE rating_id = 5
   AND user_id = 1;
-

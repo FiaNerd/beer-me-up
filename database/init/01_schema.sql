@@ -54,8 +54,8 @@ CREATE TABLE Rating (
     rating_id  INT NOT NULL AUTO_INCREMENT,
     user_id    INT NOT NULL,
     beer_id    INT NOT NULL,
-    score      INT NOT NULL,
-    comment    TEXT,
+    score      TINYINT UNSIGNED NOT NULL,
+    comment    VARCHAR(500),
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (rating_id),
     FOREIGN KEY (user_id) REFERENCES BeerUser(user_id)
@@ -67,6 +67,9 @@ CREATE TABLE Rating (
 ) ENGINE = InnoDB;
 
 
+-- Speeds up "reviews for a beer": filter on beer_id, sort on created_at
+CREATE INDEX idx_rating_beer_created ON Rating (beer_id, created_at);
+
 CREATE VIEW BeerOverview AS
 SELECT
     b.beer_id,
@@ -77,8 +80,9 @@ SELECT
     br.brewery_id,
     br.name AS brewery_name,
     br.country AS brewery_country,
-    COALESCE(ROUND(AVG(r.score), 1), 0) AS average_stars,
-    COUNT(r.score) AS total_ratings
+    ROUND(AVG(r.score), 1) AS average_stars,
+    COUNT(r.score) AS total_ratings,
+    COUNT(r.comment) AS total_reviews
 FROM Beer AS b
 INNER JOIN Brewery AS br
     ON b.brewery_id = br.brewery_id
