@@ -10,6 +10,7 @@ public class BeerOverview
     public int BreweryId { get; set; }
     public string BreweryName { get; set; } = "";
     public string Country { get; set; } = "";
-    public decimal AverageStars { get; set; }
+    public decimal? AverageStars { get; set; }
     public long TotalRatings { get; set; }
+    public long TotalReviews { get; set; }
 }
