@@ -29,13 +29,17 @@ app.UseHttpsRedirection();
 app.MapGet("/flavours", async (FlavourRepository repo) =>
     Results.Ok(await repo.GetAllAsync()));
 
-// GET /beers?page=1&pageSize=10
-app.MapGet("/beers", async (BeerRepository repo, int page = 1, int pageSize = 10) =>
+// GET /beers?search=mango&page=1&pageSize=10
+app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, int pageSize = 10) =>
 {
     if (page < 1 || pageSize < 1 || pageSize > 50)
         return Results.BadRequest("page must be at least 1, and pageSize must be between 1 and 50.");
 
-    return Results.Ok(await repo.GetAllAsync(page, pageSize));
+    var beers = string.IsNullOrWhiteSpace(search)
+        ? await repo.GetAllAsync(page, pageSize)
+        : await repo.SearchAsync(search, page, pageSize);
+
+    return Results.Ok(beers);
 });
 
 app.Run();
