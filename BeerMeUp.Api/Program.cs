@@ -25,13 +25,12 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-// Temporary test endpoint 
-// TODO: Move to a controller if needed 
-// TODO: Add proper error handling
+// GET /flavours
 app.MapGet("/flavours", async (FlavourRepository repo) =>
-    Results.Ok(await repo.GetAllAsync()));
+    Results.Ok(await repo.GetAllAsync())
+    );
 
-// GET /beers?search=mango&page=1&pageSize=10
+// GET /beers?search={search}&page={page}&pageSize={pageSize}
 app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, int pageSize = 10) =>
 {
     if (page < 1 || pageSize < 1 || pageSize > 50)
@@ -44,14 +43,14 @@ app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, i
     return Results.Ok(beers);
 });
 
-// GET /beers/21
+// GET /beers/{id}
 app.MapGet("/beers/{id:int}", async (BeerRepository repo, int id) =>
 {
     var beer = await repo.GetByIdAsync(id);
     return beer is null ? Results.NotFound() : Results.Ok(beer);
 });
 
-// GET /beers/21/reviews?page=1&pageSize=5
+// GET /beers/{id}/reviews?page={page}&pageSize={pageSize}
 app.MapGet("/beers/{id:int}/reviews", async (RatingRepository repo, int id, int page = 1, int pageSize = 5) =>
 {
     if (page < 1 || pageSize < 1 || pageSize > 50)
@@ -83,8 +82,7 @@ app.MapPost("/ratings", async (RatingRepository repo, CreateRatingRequest reques
         return Results.NotFound("User or beer does not exist.");
     }
 });
-
-// PUT /ratings/55
+// PUT /ratings/{id}
 app.MapPut("/ratings/{id:int}", async (RatingRepository repo, int id, UpdateRatingRequest request) =>
 {
     if (request.Score < 1 || request.Score > 5)
@@ -95,6 +93,15 @@ app.MapPut("/ratings/{id:int}", async (RatingRepository repo, int id, UpdateRati
 
     var updated = await repo.UpdateAsync(id, request);
     return updated
+        ? Results.NoContent()
+        : Results.NotFound("Rating not found, or it belongs to another user.");
+});
+
+// DELETE /ratings/{id}?userId={userId}
+app.MapDelete("/ratings/{id:int}", async (RatingRepository repo, int id, int userId) =>
+{
+    var deleted = await repo.DeleteAsync(id, userId);
+    return deleted
         ? Results.NoContent()
         : Results.NotFound("Rating not found, or it belongs to another user.");
 });
