@@ -12,6 +12,7 @@ builder.Services.AddMySqlDataSource(builder.Configuration.GetConnectionString("B
 // Repositories
 builder.Services.AddScoped<FlavourRepository>();
 builder.Services.AddScoped<BeerRepository>();
+builder.Services.AddScoped<RatingRepository>();
 
 var app = builder.Build();
 
@@ -47,6 +48,15 @@ app.MapGet("/beers/{id:int}", async (BeerRepository repo, int id) =>
 {
     var beer = await repo.GetByIdAsync(id);
     return beer is null ? Results.NotFound() : Results.Ok(beer);
+});
+
+// GET /beers/21/reviews?page=1&pageSize=5
+app.MapGet("/beers/{id:int}/reviews", async (RatingRepository repo, int id, int page = 1, int pageSize = 5) =>
+{
+    if (page < 1 || pageSize < 1 || pageSize > 50)
+        return Results.BadRequest("page must be at least 1, and pageSize must be between 1 and 50.");
+
+    return Results.Ok(await repo.GetByBeerIdAsync(id, page, pageSize));
 });
 
 app.Run();
