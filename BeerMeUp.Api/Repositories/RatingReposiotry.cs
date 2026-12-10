@@ -1,0 +1,52 @@
+using BeerMeUp.Api.Models;
+using MySqlConnector;
+
+namespace BeerMeUp.Api.Repositories;
+
+public class RatingRepository
+{
+    private readonly MySqlDataSource _dataSource;
+
+    public RatingRepository(MySqlDataSource dataSource)
+    {
+        _dataSource = dataSource;
+    }
+
+    // GET REVIEWS FOR A BEER: newest first, paginated
+    public async Task<List<Review>> GetByBeerIdAsync(int beerId, int page, int pageSize)
+    {
+        const string sql = """
+            SELECT r.rating_id, u.user_name, r.score, r.comment, r.created_at
+            FROM Rating AS r
+            INNER JOIN BeerUser AS u ON r.user_id = u.user_id
+            WHERE r.beer_id = @beerId
+            ORDER BY r.created_at DESC, r.rating_id DESC
+            LIMIT @limit OFFSET @offset;
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@beerId", beerId);
+        command.Parameters.AddWithValue("@limit", pageSize);
+        command.Parameters.AddWithValue("@offset", (page - 1) * pageSize);
+        await using var reader = await command.ExecuteReaderAsync();
+
+        var reviews = new List<Review>();
+
+        while (await reader.ReadAsync())
+        {
+            reviews.Add(new Review
+            {
+                RatingId = reader.GetInt32("rating_id"),
+                UserName = reader.GetString("user_name"),
+                Score = reader.GetInt32("score"),
+                Comment = reader.IsDBNull(reader.GetOrdinal("comment"))
+                    ? null
+                    : reader.GetString("comment"),
+                CreatedAt = reader.GetDateTime("created_at")
+            });
+        }
+
+        return reviews;
+    }
+}
