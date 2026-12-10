@@ -69,4 +69,27 @@ public class RatingRepository
         await command.ExecuteNonQueryAsync();
         return command.LastInsertedId;
     }
+
+    // UPDATE RATING: only the user who wrote the rating can change it
+    // Returns false if the rating does not exist or belongs to another user
+    public async Task<bool> UpdateAsync(int ratingId, UpdateRatingRequest request)
+    {
+        const string sql = """
+            UPDATE Rating
+            SET score = @score,
+                comment = @comment
+            WHERE rating_id = @ratingId
+              AND user_id = @userId;
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@score", request.Score);
+        command.Parameters.AddWithValue("@comment", request.Comment);
+        command.Parameters.AddWithValue("@ratingId", ratingId);
+        command.Parameters.AddWithValue("@userId", request.UserId);
+
+        var rowsAffected = await command.ExecuteNonQueryAsync();
+        return rowsAffected > 0;
+    }
 }
