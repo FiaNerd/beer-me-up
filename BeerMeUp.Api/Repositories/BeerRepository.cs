@@ -38,16 +38,23 @@ public class BeerRepository
         return await ReadBeersAsync(command);
     }
 
-    // SEARCH BEERS: by beer name, brewery or sort
+    // SEARCH BEERS: by beer name, brewery, sort and flavour, paginated list, sorted by name
     public async Task<List<BeerOverview>> SearchAsync(string search, int page, int pageSize)
     {
         string sql = $"""
             SELECT {BeerColumns}
-            FROM BeerOverview
-            WHERE beer_name LIKE CONCAT('%', @search, '%')
-               OR brewery_name LIKE CONCAT('%', @search, '%')
-               OR sort LIKE CONCAT('%', @search, '%')
-            ORDER BY beer_name ASC, beer_id ASC
+            FROM BeerOverview AS bo
+            WHERE bo.beer_name LIKE CONCAT('%', @search, '%')
+            OR bo.brewery_name LIKE CONCAT('%', @search, '%')
+            OR bo.sort LIKE CONCAT('%', @search, '%')
+            OR EXISTS (
+                    SELECT 1
+                    FROM BeerFlavour AS bf
+                    INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
+                    WHERE bf.beer_id = bo.beer_id
+                    AND f.name LIKE CONCAT('%', @search, '%')
+            )
+            ORDER BY bo.beer_name ASC, bo.beer_id ASC
             LIMIT @limit OFFSET @offset;
             """;
 
