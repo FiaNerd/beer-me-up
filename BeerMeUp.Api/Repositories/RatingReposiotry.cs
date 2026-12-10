@@ -1,3 +1,4 @@
+using BeerMeUp.Api.Dtos;
 using BeerMeUp.Api.Models;
 using MySqlConnector;
 
@@ -48,5 +49,24 @@ public class RatingRepository
         }
 
         return reviews;
+    }
+
+    // CREATE RATING: returns the id of the new rating
+    public async Task<long> CreateAsync(CreateRatingRequest request)
+    {
+        const string sql = """
+            INSERT INTO Rating (user_id, beer_id, score, comment)
+            VALUES (@userId, @beerId, @score, @comment);
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@userId", request.UserId);
+        command.Parameters.AddWithValue("@beerId", request.BeerId);
+        command.Parameters.AddWithValue("@score", request.Score);
+        command.Parameters.AddWithValue("@comment", request.Comment);
+
+        await command.ExecuteNonQueryAsync();
+        return command.LastInsertedId;
     }
 }
