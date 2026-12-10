@@ -92,4 +92,24 @@ public class RatingRepository
         var rowsAffected = await command.ExecuteNonQueryAsync();
         return rowsAffected > 0;
     }
+
+
+    // DELETE RATING: only the user who wrote the rating can delete it
+    // Returns false if the rating does not exist or belongs to another user
+    public async Task<bool> DeleteAsync(int ratingId, int userId)
+    {
+        const string sql = """
+            DELETE FROM Rating
+            WHERE rating_id = @ratingId
+              AND user_id = @userId;
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@ratingId", ratingId);
+        command.Parameters.AddWithValue("@userId", userId);
+
+        var rowsAffected = await command.ExecuteNonQueryAsync();
+        return rowsAffected > 0;
+    }
 }
