@@ -60,6 +60,35 @@ public class BeerRepository
         return await ReadBeersAsync(command);
     }
 
+    // GET SINGLE BEER + FLAVOURS: returns null if the beer does not exist
+    public async Task<BeerDetails?> GetByIdAsync(int beerId)
+    {
+        const string sql = """
+            SELECT bo.beer_id, bo.beer_name, bo.sort, bo.abv, bo.description,
+                   bo.brewery_id, bo.brewery_name, bo.brewery_country,
+                   bo.average_stars, bo.total_ratings, bo.total_reviews,
+                   fl.flavours
+            FROM BeerOverview AS bo
+            INNER JOIN BeerFlavourList AS fl ON bo.beer_id = fl.beer_id
+            WHERE bo.beer_id = @beerId;
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@beerId", beerId);
+        await using var reader = await command.ExecuteReaderAsync();
+
+        if (!await reader.ReadAsync())
+        {
+            return null;
+        }
+
+        var beer = new BeerDetails();
+        FillBeer(beer, reader);
+        beer.Flavours = reader.GetString("flavours");
+        return beer;
+    }
+
     // Runs a command and turns every row into a BeerOverview
     private static async Task<List<BeerOverview>> ReadBeersAsync(MySqlCommand command)
     {
