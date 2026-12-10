@@ -28,7 +28,9 @@ app.UseHttpsRedirection();
 // GET /flavours
 app.MapGet("/flavours", async (FlavourRepository repo) =>
     Results.Ok(await repo.GetAllAsync())
-    );
+    ).WithDescription("Gets all flavours.")
+     .WithTags("Flavours")
+     .WithOpenApi();
 
 // GET /beers?search={search}&page={page}&pageSize={pageSize}
 app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, int pageSize = 10) =>
@@ -41,14 +43,18 @@ app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, i
         : await repo.SearchAsync(search, page, pageSize);
 
     return Results.Ok(beers);
-});
+}).WithDescription("Gets a paginated list of beers, optionally filtered by search term (beer name, brewery, sort or flavour).")
+  .WithTags("Beers")
+  .WithOpenApi();
 
 // GET /beers/{id}
 app.MapGet("/beers/{id:int}", async (BeerRepository repo, int id) =>
 {
     var beer = await repo.GetByIdAsync(id);
     return beer is null ? Results.NotFound() : Results.Ok(beer);
-});
+}).WithDescription("Gets a beer by its ID.")
+  .WithTags("Beers")
+  .WithOpenApi();
 
 // GET /beers/{id}/reviews?page={page}&pageSize={pageSize}
 app.MapGet("/beers/{id:int}/reviews", async (RatingRepository repo, int id, int page = 1, int pageSize = 5) =>
@@ -57,7 +63,9 @@ app.MapGet("/beers/{id:int}/reviews", async (RatingRepository repo, int id, int 
         return Results.BadRequest("page must be at least 1, and pageSize must be between 1 and 50.");
 
     return Results.Ok(await repo.GetByBeerIdAsync(id, page, pageSize));
-});
+}).WithDescription("Gets reviews for a beer, sorted by newest first, paginated.")
+  .WithTags("Ratings")
+  .WithOpenApi();
 
 // POST /ratings
 app.MapPost("/ratings", async (RatingRepository repo, CreateRatingRequest request) =>
@@ -81,7 +89,10 @@ app.MapPost("/ratings", async (RatingRepository repo, CreateRatingRequest reques
     {
         return Results.NotFound("User or beer does not exist.");
     }
-});
+}).WithDescription("Creates a new rating for a beer by a user. Each user can only rate a beer once.")
+  .WithTags("Ratings")
+  .WithOpenApi();
+
 // PUT /ratings/{id}
 app.MapPut("/ratings/{id:int}", async (RatingRepository repo, int id, UpdateRatingRequest request) =>
 {
@@ -95,7 +106,9 @@ app.MapPut("/ratings/{id:int}", async (RatingRepository repo, int id, UpdateRati
     return updated
         ? Results.NoContent()
         : Results.NotFound("Rating not found, or it belongs to another user.");
-});
+}).WithDescription("Updates an existing rating for a beer by a user.")
+  .WithTags("Ratings")
+  .WithOpenApi();
 
 // DELETE /ratings/{id}?userId={userId}
 app.MapDelete("/ratings/{id:int}", async (RatingRepository repo, int id, int userId) =>
@@ -104,7 +117,9 @@ app.MapDelete("/ratings/{id:int}", async (RatingRepository repo, int id, int use
     return deleted
         ? Results.NoContent()
         : Results.NotFound("Rating not found, or it belongs to another user.");
-});
+}).WithDescription("Deletes an existing rating for a beer by a user.")
+  .WithTags("Ratings")
+  .WithOpenApi();
 
 
 app.Run();
