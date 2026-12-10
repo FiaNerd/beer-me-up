@@ -84,4 +84,20 @@ app.MapPost("/ratings", async (RatingRepository repo, CreateRatingRequest reques
     }
 });
 
+// PUT /ratings/55
+app.MapPut("/ratings/{id:int}", async (RatingRepository repo, int id, UpdateRatingRequest request) =>
+{
+    if (request.Score < 1 || request.Score > 5)
+        return Results.BadRequest("score must be between 1 and 5.");
+
+    if (request.Comment is not null && request.Comment.Length > 500)
+        return Results.BadRequest("comment can be at most 500 characters.");
+
+    var updated = await repo.UpdateAsync(id, request);
+    return updated
+        ? Results.NoContent()
+        : Results.NotFound("Rating not found, or it belongs to another user.");
+});
+
+
 app.Run();
