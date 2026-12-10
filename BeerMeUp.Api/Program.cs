@@ -1,3 +1,4 @@
+using BeerMeUp.Api.Dtos;
 using BeerMeUp.Api.Repositories;
 using MySqlConnector;
 
@@ -57,6 +58,30 @@ app.MapGet("/beers/{id:int}/reviews", async (RatingRepository repo, int id, int 
         return Results.BadRequest("page must be at least 1, and pageSize must be between 1 and 50.");
 
     return Results.Ok(await repo.GetByBeerIdAsync(id, page, pageSize));
+});
+
+// POST /ratings
+app.MapPost("/ratings", async (RatingRepository repo, CreateRatingRequest request) =>
+{
+    if (request.Score < 1 || request.Score > 5)
+        return Results.BadRequest("score must be between 1 and 5.");
+
+    if (request.Comment is not null && request.Comment.Length > 500)
+        return Results.BadRequest("comment can be at most 500 characters.");
+
+    try
+    {
+        var newId = await repo.CreateAsync(request);
+        return Results.Created($"/ratings/{newId}", new { ratingId = newId });
+    }
+    catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.DuplicateKeyEntry)
+    {
+        return Results.Conflict("This user has already rated this beer.");
+    }
+    catch (MySqlException ex) when (ex.ErrorCode == MySqlErrorCode.NoReferencedRow2)
+    {
+        return Results.NotFound("User or beer does not exist.");
+    }
 });
 
 app.Run();
