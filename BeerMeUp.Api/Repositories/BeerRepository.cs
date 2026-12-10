@@ -48,7 +48,7 @@ public class BeerRepository
             OR bo.brewery_name LIKE CONCAT('%', @search, '%')
             OR bo.sort LIKE CONCAT('%', @search, '%')
             OR EXISTS (
-                    SELECT 1
+                    SELECT *
                     FROM BeerFlavour AS bf
                     INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
                     WHERE bf.beer_id = bo.beer_id
