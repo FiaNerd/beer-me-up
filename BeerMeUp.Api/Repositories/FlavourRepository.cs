@@ -25,6 +25,7 @@ public class FlavourRepository
         await using var reader = await command.ExecuteReaderAsync();
 
         var flavours = new List<Flavour>();
+
         while (await reader.ReadAsync())
         {
             flavours.Add(new Flavour
