@@ -42,4 +42,11 @@ app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, i
     return Results.Ok(beers);
 });
 
+// GET /beers/21
+app.MapGet("/beers/{id:int}", async (BeerRepository repo, int id) =>
+{
+    var beer = await repo.GetByIdAsync(id);
+    return beer is null ? Results.NotFound() : Results.Ok(beer);
+});
+
 app.Run();
