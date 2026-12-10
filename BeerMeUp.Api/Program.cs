@@ -11,6 +11,7 @@ builder.Services.AddMySqlDataSource(builder.Configuration.GetConnectionString("B
 
 // Repositories
 builder.Services.AddScoped<FlavourRepository>();
+builder.Services.AddScoped<BeerRepository>();
 
 var app = builder.Build();
 
@@ -27,5 +28,14 @@ app.UseHttpsRedirection();
 // TODO: Add proper error handling
 app.MapGet("/flavours", async (FlavourRepository repo) =>
     Results.Ok(await repo.GetAllAsync()));
+
+// GET /beers?page=1&pageSize=10
+app.MapGet("/beers", async (BeerRepository repo, int page = 1, int pageSize = 10) =>
+{
+    if (page < 1 || pageSize < 1 || pageSize > 50)
+        return Results.BadRequest("page must be at least 1, and pageSize must be between 1 and 50.");
+
+    return Results.Ok(await repo.GetAllAsync(page, pageSize));
+});
 
 app.Run();
