@@ -24,7 +24,7 @@ WHERE bo.beer_name LIKE CONCAT('%', 'Kaffe', '%')
    OR bo.brewery_name LIKE CONCAT('%', 'Kaffe', '%')
    OR bo.sort LIKE CONCAT('%', 'Kaffe', '%')
    OR EXISTS (
-        SELECT 1
+        SELECT *
         FROM BeerFlavour AS bf
         INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
         WHERE bf.beer_id = bo.beer_id
