@@ -38,6 +38,28 @@ public class BeerRepository
         return await ReadBeersAsync(command);
     }
 
+    // SEARCH BEERS: by beer name, brewery or sort
+    public async Task<List<BeerOverview>> SearchAsync(string search, int page, int pageSize)
+    {
+        string sql = $"""
+            SELECT {BeerColumns}
+            FROM BeerOverview
+            WHERE beer_name LIKE CONCAT('%', @search, '%')
+               OR brewery_name LIKE CONCAT('%', @search, '%')
+               OR sort LIKE CONCAT('%', @search, '%')
+            ORDER BY beer_name ASC, beer_id ASC
+            LIMIT @limit OFFSET @offset;
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@search", search);
+        command.Parameters.AddWithValue("@limit", pageSize);
+        command.Parameters.AddWithValue("@offset", (page - 1) * pageSize);
+
+        return await ReadBeersAsync(command);
+    }
+
     // Runs a command and turns every row into a BeerOverview
     private static async Task<List<BeerOverview>> ReadBeersAsync(MySqlCommand command)
     {
