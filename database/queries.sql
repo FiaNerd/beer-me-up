@@ -16,22 +16,21 @@ ORDER BY beer_name ASC, beer_id ASC
 LIMIT 10 OFFSET 0;
 
 
--- SEARCH BEERS: By beer name, brewery, or sort (test with 'Brewski')
-SELECT 
-    beer_id,
-    beer_name,
-    sort,
-    abv,
-    brewery_name,
-    brewery_country,
-    average_stars,
-    total_ratings,
-    total_reviews                                   
-FROM BeerOverview
-WHERE beer_name LIKE CONCAT('%', 'Brewski', '%')
-   OR brewery_name LIKE CONCAT('%', 'Brewski', '%')
-   OR sort LIKE CONCAT('%', 'Brewski', '%')
-ORDER BY beer_name ASC, beer_id ASC
+-- SEARCH BEERS: By beer name, brewery, sort or flavour (test with 'Kaffe')
+SELECT beer_id, beer_name, sort, abv, brewery_name, brewery_country,
+       average_stars, total_ratings, total_reviews
+FROM BeerOverview AS bo
+WHERE bo.beer_name LIKE CONCAT('%', 'Kaffe', '%')
+   OR bo.brewery_name LIKE CONCAT('%', 'Kaffe', '%')
+   OR bo.sort LIKE CONCAT('%', 'Kaffe', '%')
+   OR EXISTS (
+        SELECT 1
+        FROM BeerFlavour AS bf
+        INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
+        WHERE bf.beer_id = bo.beer_id
+          AND f.name LIKE CONCAT('%', 'Kaffe', '%')
+   )
+ORDER BY bo.beer_name ASC, bo.beer_id ASC
 LIMIT 10 OFFSET 0;
 
 
