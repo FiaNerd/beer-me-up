@@ -35,6 +35,26 @@ ORDER BY bo.beer_name ASC, bo.beer_id ASC
 LIMIT 10 OFFSET 0;
 
 
+-- COUNT BEERS: Total number of beers, used for pagination (total pages = CEIL(total / page size))
+SELECT COUNT(*) AS total_beers
+FROM BeerOverview;
+
+
+-- COUNT SEARCH RESULTS: Same filter as SEARCH BEERS, so the count always matches the list (test with 'Kaffe')
+SELECT COUNT(*) AS total_beers
+FROM BeerOverview AS bo
+WHERE bo.beer_name LIKE CONCAT('%', 'Kaffe', '%')
+   OR bo.brewery_name LIKE CONCAT('%', 'Kaffe', '%')
+   OR bo.sort LIKE CONCAT('%', 'Kaffe', '%')
+   OR EXISTS (
+        SELECT *
+        FROM BeerFlavour AS bf
+        INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
+        WHERE bf.beer_id = bo.beer_id
+          AND f.name LIKE CONCAT('%', 'Kaffe', '%')
+   );
+
+
 -- GET SINGLE BEER + FLAVOURS: Beer details (test with beer_id = 21 / MangoFeber)
 SELECT
     bo.beer_id,
