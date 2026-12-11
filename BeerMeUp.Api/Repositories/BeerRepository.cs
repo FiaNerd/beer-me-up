@@ -15,7 +15,7 @@ public class BeerRepository
 
     // Columns shared by all beer queries (from the BeerOverview view)
     private const string BeerColumns = """
-        beer_id, beer_name, sort, abv, description,
+        beer_id, beer_name, sort, abv, description, image_url,
         brewery_id, brewery_name, brewery_country,
         average_stars, total_ratings, total_reviews
         """;
@@ -71,7 +71,7 @@ public class BeerRepository
     public async Task<BeerDetails?> GetByIdAsync(int beerId)
     {
         const string sql = """
-            SELECT bo.beer_id, bo.beer_name, bo.sort, bo.abv, bo.description,
+            SELECT bo.beer_id, bo.beer_name, bo.sort, bo.abv, bo.description, bo.image_url,
                    bo.brewery_id, bo.brewery_name, bo.brewery_country,
                    bo.average_stars, bo.total_ratings, bo.total_reviews,
                    fl.flavours
@@ -121,6 +121,9 @@ public class BeerRepository
         beer.Description = reader.IsDBNull(reader.GetOrdinal("description"))
             ? null
             : reader.GetString("description");
+        beer.ImageUrl = reader.IsDBNull(reader.GetOrdinal("image_url"))
+            ? null
+            : reader.GetString("image_url");
         beer.BreweryId = reader.GetInt32("brewery_id");
         beer.BreweryName = reader.GetString("brewery_name");
         beer.Country = reader.GetString("brewery_country");
