@@ -6,6 +6,7 @@ SELECT
     beer_name,
     sort,
     abv,
+    image_url,
     brewery_name,
     brewery_country,
     average_stars,
@@ -17,7 +18,7 @@ LIMIT 10 OFFSET 0;
 
 
 -- SEARCH BEERS: By beer name, brewery, sort or flavour (test with 'Kaffe')
-SELECT beer_id, beer_name, sort, abv, brewery_name, brewery_country,
+SELECT beer_id, beer_name, sort, abv, image_url, brewery_name, brewery_country,
        average_stars, total_ratings, total_reviews
 FROM BeerOverview AS bo
 WHERE bo.beer_name LIKE CONCAT('%', 'Kaffe', '%')
@@ -41,6 +42,7 @@ SELECT
     bo.sort,
     bo.abv,
     bo.description,
+    bo.image_url,
     bo.brewery_name,
     bo.brewery_country,
     bo.average_stars,
@@ -92,6 +94,7 @@ SELECT
     beer_name,
     sort,
     abv,
+    image_url,
     brewery_name,
     brewery_country,
     average_stars,
