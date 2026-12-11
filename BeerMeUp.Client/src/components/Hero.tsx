@@ -4,10 +4,23 @@ import type { FormEvent } from 'react'
 type Props = {
   onExplore: () => void
   onSearch: (term: string) => void
+  onClear: () => void
 }
 
-export function Hero({ onExplore, onSearch }: Props) {
+export function Hero({ onExplore, onSearch, onClear }: Props) {
   const [input, setInput] = useState('')
+
+  // Emptying the field (typing or the little ×) brings all beers back
+  function handleInputChange(value: string) {
+    setInput(value)
+    if (value.trim() === '') onClear()
+  }
+
+  // Explore also empties the hero's own search field
+  function handleExplore() {
+    setInput('')
+    onExplore()
+  }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
@@ -32,7 +45,7 @@ export function Hero({ onExplore, onSearch }: Props) {
       <div className="absolute left-[11%] top-[71%] flex flex-wrap items-center gap-[0.8em] text-[clamp(11px,3.4cqw,18px)] md:left-[7.2%] md:top-[76%] md:text-[clamp(12px,1.25cqw,22px)]">
         <button
           type="button"
-          onClick={onExplore}
+          onClick={handleExplore}
           className="cursor-pointer rounded-full bg-hop-400 px-[1.4em] py-[0.75em] font-extrabold uppercase tracking-wide text-malt-900 shadow-[0_0_24px_rgba(251,180,14,0.45)] transition hover:-translate-y-0.5 hover:bg-hop-300 hover:shadow-[0_0_32px_rgba(251,180,14,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lagoon-400"
         >
           Explore beers →
@@ -51,7 +64,7 @@ export function Hero({ onExplore, onSearch }: Props) {
           <input
             type="search"
             value={input}
-            onChange={(event) => setInput(event.target.value)}
+            onChange={(event) => handleInputChange(event.target.value)}
             placeholder="Search beers..."
             aria-label="Sök öl"
             className="min-w-0 flex-1 bg-transparent text-malt-50 placeholder:text-malt-300 focus:outline-none"

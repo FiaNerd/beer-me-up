@@ -38,6 +38,22 @@ export async function getBeers(search: string, page: number, pageSize: number) {
   return response.data
 }
 
+// Total number of beers (matching the search), used to know how many pages there are
+export async function getBeerCount(search: string) {
+  const params: Record<string, string> = {}
+  if (search.trim()) {
+    params.search = search.trim()
+  }
+  const response = await api.get<{ total: number }>('/beers/count', { params })
+  return response.data.total
+}
+
+// Top rated beers (the API only counts beers with at least 3 ratings)
+export async function getTopBeers(limit = 5) {
+  const response = await api.get<BeerOverview[]>('/beers/top', { params: { limit } })
+  return response.data
+}
+
 export async function getBeer(beerId: number) {
   const response = await api.get<BeerDetails>(`/beers/${beerId}`)
   return response.data
