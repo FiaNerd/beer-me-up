@@ -52,35 +52,35 @@ INSERT INTO Brewery (name, country) VALUES
 -- =========================================================
 INSERT INTO Beer (brewery_id, name, sort, abv, description, image_url) VALUES
 -- Stout & porter
-(15, 'Öö',                                'Imperial Baltic Porter',     10.50, 'Mörk som en estnisk vinternatt, med kaffe, kola och choklad',   '/img/stout/oo.jpg'),
-(14, 'Konrads Stout',                     'Imperial Stout',             10.40, 'Mörk choklad, kaffe, mörk frukt och lite lakrits',              '/img/stout/konrads-stout.jpg'),
-(12, 'Goliat',                            'Imperial Coffee Stout',      10.50, 'Imperial stout bryggd med kaffe och råsocker',                  '/img/stout/goliat.jpg'),
-(13, 'Hr. Frederiksen',                   'Imperial Stout',             10.50, 'Kolsvart och fyllig med mycket rostad malt',                    '/img/stout/hr-frederiksen.jpg'),
-(11, 'Beer Geek Breakfast',               'Oatmeal Stout',               7.50, 'Havrestout med kaffe, ölet som gjorde Mikkeller känt',          '/img/stout/beer-geek-breakfast.jpg'),
-(2,  'Noa Pecan Mud Cake Stout',          'Imperial Stout',             11.00, 'Söt dessertstout med pekannötter och choklad',                  '/img/stout/noa-pecan-mud-cake.jpg'),
-(3,  'Arctos Imperial Stout',             'Imperial Stout',             11.00, 'Tung och kolsvart imperial stout',                              '/img/stout/arctos.jpg'),
-(13, 'Hr. Frederiksen Væsel Brunch',      'Imperial Oatmeal Stout',     10.70, 'Blandning av Hr. Frederiksen och Mikkellers Beer Geek Brunch',  '/img/stout/hr-frederiksen-vaesel.jpg'),
-(12, 'Goliat Bourbon Barrel Aged',        'Barrel Aged Imperial Stout', 13.70, 'Goliat lagrad på bourbonfat',                                   '/img/stout/goliat-bourbon.jpg'),
-(15, 'Öö Cognac Barrel Aged',             'Imperial Baltic Porter',     11.50, 'Öö lagrad på konjaksfat',                                       '/img/stout/oo-cognac.jpg'),
+(15, 'Öö',                                'Imperial Baltic Porter',     10.50, 'Mörk som en estnisk vinternatt, med kaffe, kola och choklad',   '/img/beers/stout/oo.jpg'),
+(14, 'Konrads Stout',                     'Imperial Stout',             10.40, 'Mörk choklad, kaffe, mörk frukt och lite lakrits',              '/img/beers/stout/konrads-stout.jpg'),
+(12, 'Goliat',                            'Imperial Coffee Stout',      10.50, 'Imperial stout bryggd med kaffe och råsocker',                  '/img/beers/stout/goliat.jpg'),
+(13, 'Hr. Frederiksen',                   'Imperial Stout',             10.50, 'Kolsvart och fyllig med mycket rostad malt',                    '/img/beers/stout/hr-frederiksen.jpg'),
+(11, 'Beer Geek Breakfast',               'Oatmeal Stout',               7.50, 'Havrestout med kaffe, ölet som gjorde Mikkeller känt',          '/img/beers/stout/beer-geek-breakfast.jpg'),
+(2,  'Noa Pecan Mud Cake Stout',          'Imperial Stout',             11.00, 'Söt dessertstout med pekannötter och choklad',                  '/img/beers/stout/noa-pecan-mud-cake.jpg'),
+(3,  'Arctos Imperial Stout',             'Imperial Stout',             11.00, 'Tung och kolsvart imperial stout',                              '/img/beers/stout/arctos.jpg'),
+(13, 'Hr. Frederiksen Væsel Brunch',      'Imperial Oatmeal Stout',     10.70, 'Blandning av Hr. Frederiksen och Mikkellers Beer Geek Brunch',  '/img/beers/stout/hr-frederiksen-vaesel.jpg'),
+(12, 'Goliat Bourbon Barrel Aged',        'Barrel Aged Imperial Stout', 13.70, 'Goliat lagrad på bourbonfat',                                   '/img/beers/stout/goliat-bourbon.jpg'),
+(15, 'Öö Cognac Barrel Aged',             'Imperial Baltic Porter',     11.50, 'Öö lagrad på konjaksfat',                                       '/img/beers/stout/oo-cognac.jpg'),
 -- Sour
-(1,  'Passionate Beating',                'Berliner Weisse',             4.00, 'Lätt och syrlig med passionsfrukt',                             '/img/sour/passionate-beating.jpg'),
-(1,  'Creamy Carousel',                   'Berliner Weisse',             4.70, 'Krämig och syrlig',                                             '/img/sour/creamy-carousel.jpg'),
-(1,  'Disco Danke',                       'Berliner Weisse',             6.00, 'Fruktig och syrlig',                                            '/img/sour/disco-danke.jpg'),
-(1,  'Double S & Double M Fruited Sour With Sichuan Pepper', 'Fruited Sour', 5.70, 'Mango, mandarin, jordgubbar och sichuanpeppar',             '/img/sour/double-s-double-m.jpg'),
-(4,  'Sourpuss',                          'Sour',                        6.50, 'Syrlig sour från Göteborg',                                     '/img/sour/sourpuss.jpg'),
-(5,  'Sour Fruit Ale Strawberry',         'Sour',                        4.50, 'Syrlig med jordgubbar, hallon och blodapelsin',                 '/img/sour/sour-fruit-ale-strawberry.jpg'),
-(6,  'Pavlova Sour',                      'Sour',                        6.00, 'Fruktig med passionsfrukt, vanilj och kiwi',                    '/img/sour/pavlova-sour.jpg'),
-(7,  'Sour Squeeze',                      'Sour',                        8.00, 'Lime, vingummi och yuzu',                                       '/img/sour/sour-squeeze.jpg'),
-(8,  'Pink Paradise Peach & Raspberry Sour', 'Sour',                     4.50, 'Mycket syrlig med persika och hallon',                          '/img/sour/pink-paradise.jpg'),
-(16, 'Ninth Birthday Sour',               'Sour',                        8.00, 'Stark sour från England',                                       '/img/sour/ninth-birthday-sour.jpg'),
+(1,  'Passionate Beating',                'Berliner Weisse',             4.00, 'Lätt och syrlig med passionsfrukt',                             '/img/beers/sour/passionate-beating.jpg'),
+(1,  'Creamy Carousel',                   'Berliner Weisse',             4.70, 'Krämig och syrlig',                                             '/img/beers/sour/creamy-carousel.jpg'),
+(1,  'Disco Danke',                       'Berliner Weisse',             6.00, 'Fruktig och syrlig',                                            '/img/beers/sour/disco-danke.jpg'),
+(1,  'Double S & Double M Fruited Sour With Sichuan Pepper', 'Fruited Sour', 5.70, 'Mango, mandarin, jordgubbar och sichuanpeppar',             '/img/beers/sour/double-s-double-m.jpg'),
+(4,  'Sourpuss',                          'Sour',                        6.50, 'Syrlig sour från Göteborg',                                     '/img/beers/sour/sourpuss.jpg'),
+(5,  'Sour Fruit Ale Strawberry',         'Sour',                        4.50, 'Syrlig med jordgubbar, hallon och blodapelsin',                 '/img/beers/sour/sour-fruit-ale-strawberry.jpg'),
+(6,  'Pavlova Sour',                      'Sour',                        6.00, 'Fruktig med passionsfrukt, vanilj och kiwi',                    '/img/beers/sour/pavlova-sour.jpg'),
+(7,  'Sour Squeeze',                      'Sour',                        8.00, 'Lime, vingummi och yuzu',                                       '/img/beers/sour/sour-squeeze.jpg'),
+(8,  'Pink Paradise Peach & Raspberry Sour', 'Sour',                     4.50, 'Mycket syrlig med persika och hallon',                          '/img/beers/sour/pink-paradise.jpg'),
+(16, 'Ninth Birthday Sour',               'Sour',                        8.00, 'Stark sour från England',                                       '/img/beers/sour/ninth-birthday-sour.jpg'),
 -- IPA
-(1,  'MangoFeber',                        'IPA',                         8.00, 'Brewskis genombrott, bryggd med massor av mango',               '/img/ipa/mangofeber.jpg'),
-(3,  'Nelson IPA',                        'IPA',                         7.20, 'Bryggd med Nelson Sauvin-humle',                                '/img/ipa/nelson-ipa.jpg'),
-(9,  'Misty Rain IPA',                    'IPA',                         6.00, 'Bryggd på Fjäderholmarna i Stockholm',                          '/img/ipa/misty-rain-ipa.jpg'),
-(10, 'Straight Lines IPA',                'IPA',                         6.70, 'IPA från Åre',                                                  '/img/ipa/straight-lines-ipa.jpg'),
+(1,  'MangoFeber',                        'IPA',                         8.00, 'Brewskis genombrott, bryggd med massor av mango',               '/img/beers/ipa/mangofeber.jpg'),
+(3,  'Nelson IPA',                        'IPA',                         7.20, 'Bryggd med Nelson Sauvin-humle',                                '/img/beers/ipa/nelson-ipa.jpg'),
+(9,  'Misty Rain IPA',                    'IPA',                         6.00, 'Bryggd på Fjäderholmarna i Stockholm',                          '/img/beers/ipa/misty-rain-ipa.jpg'),
+(10, 'Straight Lines IPA',                'IPA',                         6.70, 'IPA från Åre',                                                  '/img/beers/ipa/straight-lines-ipa.jpg'),
 -- Lager
-(17, 'Krahulík 12',                       'Pilsner',                     5.10, 'Klassisk tjeckisk pilsner med Saaz-humle',                      '/img/pilsner/krahulik-12.jpg'),
-(4,  'En Svensk Pilsner',                 'Pilsner',                     4.70, 'Svensk pilsner från Göteborg',                                  '/img/pilsner/en-svensk-pilsner.jpg');
+(17, 'Krahulík 12',                       'Pilsner',                     5.10, 'Klassisk tjeckisk pilsner med Saaz-humle',                      '/img/beers/pilsner/krahulik-12.jpg'),
+(4,  'En Svensk Pilsner',                 'Pilsner',                     4.70, 'Svensk pilsner från Göteborg',                                  '/img/beers/pilsner/en-svensk-pilsner.jpg');
 
 -- =========================================================
 -- Flavours (21)

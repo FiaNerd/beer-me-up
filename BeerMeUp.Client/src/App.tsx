@@ -55,7 +55,7 @@ export default function App() {
 
         <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-5">
           <button type="button" onClick={() => setSelectedBeerId(null)} className="flex items-center gap-4 text-left">
-            <img src="/beers/ipa.svg" alt="" className="h-20 w-16 drop-shadow-lg" />
+            <img src="/img/glasses/ipa.svg" alt="" className="h-20 w-16 drop-shadow-lg" />
             <div>
               <h1 className="font-display text-4xl tracking-wide text-hop-400 drop-shadow md:text-5xl">Beer Me Up</h1>
               <p className="font-semibold text-malt-200">Hitta, betygsätt och snacka öl från Brewskival 2024</p>

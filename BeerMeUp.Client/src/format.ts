@@ -12,11 +12,11 @@ export function formatDate(isoDate: string): string {
   })
 }
 
-// Picks one of the drawn glasses in public/beers/ when a beer has no photo
+// Picks one of the drawn glasses in public/img/glasses/ when a beer has no photo
 export function getFallbackImage(sort: string): string {
   const s = sort.toLowerCase()
-  if (s.includes('stout') || s.includes('porter')) return '/beers/dark.svg'
-  if (s.includes('sour') || s.includes('weisse')) return '/beers/sour.svg'
-  if (s.includes('ipa')) return '/beers/ipa.svg'
-  return '/beers/pilsner.svg'
+  if (s.includes('stout') || s.includes('porter')) return '/img/glasses/dark.svg'
+  if (s.includes('sour') || s.includes('weisse')) return '/img/glasses/sour.svg'
+  if (s.includes('ipa')) return '/img/glasses/ipa.svg'
+  return '/img/glasses/pilsner.svg'
 }
