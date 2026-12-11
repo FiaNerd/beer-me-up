@@ -38,22 +38,70 @@ public class BeerRepository
         return await ReadBeersAsync(command);
     }
 
+    // GET TOP BEERS: ranked by average stars.
+    // Only beers with at least @minRatings ratings count, so one single 5-star rating can't top the list.
+    public async Task<List<BeerOverview>> GetTopAsync(int limit, int minRatings)
+    {
+        string sql = $"""
+            SELECT {BeerColumns}
+            FROM BeerOverview
+            WHERE total_ratings >= @minRatings
+            ORDER BY average_stars DESC, total_ratings DESC, beer_id ASC
+            LIMIT @limit;
+            """;
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@minRatings", minRatings);
+        command.Parameters.AddWithValue("@limit", limit);
+
+        return await ReadBeersAsync(command);
+    }
+
+    // Search filter shared by SearchAsync and CountAsync, so the list and the count always match
+    private const string SearchFilter = """
+        WHERE bo.beer_name LIKE CONCAT('%', @search, '%')
+        OR bo.brewery_name LIKE CONCAT('%', @search, '%')
+        OR bo.sort LIKE CONCAT('%', @search, '%')
+        OR EXISTS (
+                SELECT *
+                FROM BeerFlavour AS bf
+                INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
+                WHERE bf.beer_id = bo.beer_id
+                AND f.name LIKE CONCAT('%', @search, '%')
+        )
+        """;
+
+    // COUNT BEERS: total number of beers (optionally matching a search), used for pagination
+    public async Task<int> CountAsync(string? search)
+    {
+        bool hasSearch = !string.IsNullOrWhiteSpace(search);
+
+        string sql = hasSearch
+            ? $"""
+                SELECT COUNT(*)
+                FROM BeerOverview AS bo
+                {SearchFilter};
+                """
+            : "SELECT COUNT(*) FROM BeerOverview;";
+
+        await using var connection = await _dataSource.OpenConnectionAsync();
+        await using var command = new MySqlCommand(sql, connection);
+        if (hasSearch)
+            command.Parameters.AddWithValue("@search", search);
+
+        // COUNT(*) returns a BIGINT (long), so it is converted to int
+        var result = await command.ExecuteScalarAsync();
+        return Convert.ToInt32(result);
+    }
+
     // SEARCH BEERS: by beer name, brewery, sort and flavour, paginated list, sorted by name
     public async Task<List<BeerOverview>> SearchAsync(string search, int page, int pageSize)
     {
         string sql = $"""
             SELECT {BeerColumns}
             FROM BeerOverview AS bo
-            WHERE bo.beer_name LIKE CONCAT('%', @search, '%')
-            OR bo.brewery_name LIKE CONCAT('%', @search, '%')
-            OR bo.sort LIKE CONCAT('%', @search, '%')
-            OR EXISTS (
-                    SELECT *
-                    FROM BeerFlavour AS bf
-                    INNER JOIN Flavour AS f ON bf.flavour_id = f.flavour_id
-                    WHERE bf.beer_id = bo.beer_id
-                    AND f.name LIKE CONCAT('%', @search, '%')
-            )
+            {SearchFilter}
             ORDER BY bo.beer_name ASC, bo.beer_id ASC
             LIMIT @limit OFFSET @offset;
             """;

@@ -47,6 +47,27 @@ app.MapGet("/beers", async (BeerRepository repo, string? search, int page = 1, i
   .WithTags("Beers")
   .WithOpenApi();
 
+// GET /beers/count?search={search}
+app.MapGet("/beers/count", async (BeerRepository repo, string? search) =>
+{
+    var total = await repo.CountAsync(search);
+    return Results.Ok(new { total });
+}).WithDescription("Gets the total number of beers, optionally filtered by search term. Used for pagination.")
+  .WithTags("Beers")
+  .WithOpenApi();
+
+// GET /beers/top?limit={limit}
+app.MapGet("/beers/top", async (BeerRepository repo, int limit = 5) =>
+{
+    if (limit < 1 || limit > 20)
+        return Results.BadRequest("limit must be between 1 and 20.");
+
+    var beers = await repo.GetTopAsync(limit, minRatings: 3);
+    return Results.Ok(beers);
+}).WithDescription("Gets the top rated beers (at least 3 ratings), sorted by average stars.")
+  .WithTags("Beers")
+  .WithOpenApi();
+
 // GET /beers/{id}
 app.MapGet("/beers/{id:int}", async (BeerRepository repo, int id) =>
 {
