@@ -31,6 +31,7 @@ CREATE TABLE Beer (
     sort        VARCHAR(50) NOT NULL,
     abv         DECIMAL(4,2) NOT NULL,
     description TEXT,
+    image_url   VARCHAR(255) NULL,
     PRIMARY KEY (beer_id),
     FOREIGN KEY (brewery_id) REFERENCES Brewery(brewery_id)
         ON DELETE RESTRICT,
@@ -77,6 +78,7 @@ SELECT
     b.sort,
     b.abv,
     b.description,
+    b.image_url,
     br.brewery_id,
     br.name AS brewery_name,
     br.country AS brewery_country,
@@ -94,6 +96,7 @@ GROUP BY
     b.sort,
     b.abv,
     b.description,
+    b.image_url,
     br.brewery_id,
     br.name,
     br.country;
