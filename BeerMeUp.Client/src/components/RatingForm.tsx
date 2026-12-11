@@ -48,7 +48,7 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
   const shown = hover || score
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-3xl bg-malt-900 p-6 text-malt-50 shadow-xl">
+    <form onSubmit={handleSubmit} className="rounded-3xl bg-linear-to-b from-stout-800 to-stout-950 p-6 text-malt-50 shadow-2xl ring-1 ring-hop-400/30">
       <h3 className="font-heading text-2xl text-hop-400">{existing ? 'Ändra ditt betyg' : 'Skål! Vad tyckte du?'}</h3>
       <p className="mb-5 text-sm text-malt-300">Betygsätter som {user.name}</p>
 
@@ -63,7 +63,7 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
             onClick={() => setScore(value)}
             onMouseEnter={() => setHover(value)}
             className={`text-4xl leading-none transition hover:scale-125 ${
-              value <= shown ? 'text-hop-400 drop-shadow-[0_0_6px_rgb(246_196_58/0.6)]' : 'text-malt-700'
+              value <= shown ? 'text-hop-400 drop-shadow-[0_0_6px_rgb(246_196_58/0.6)]' : 'text-stout-600'
             }`}
           >
             ★
@@ -77,7 +77,7 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
         maxLength={MAX_COMMENT_LENGTH}
         rows={4}
         placeholder="Beskriv ölen (frivilligt) …"
-        className="w-full rounded-2xl bg-malt-800 px-4 py-3 text-malt-50 ring-1 ring-malt-700 placeholder:text-malt-300 focus:outline-none focus:ring-2 focus:ring-lagoon-500"
+        className="w-full rounded-2xl bg-stout-950 px-4 py-3 text-malt-50 ring-1 ring-white/10 placeholder:text-malt-300 focus:outline-none focus:ring-2 focus:ring-lagoon-500"
       />
       <p className="mb-4 mt-1 text-right text-xs text-malt-300">
         {comment.length}/{MAX_COMMENT_LENGTH}
@@ -92,7 +92,7 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
       <button
         type="submit"
         disabled={saving}
-        className="w-full rounded-full bg-lagoon-500 py-3 font-extrabold text-white transition hover:bg-lagoon-600 disabled:opacity-50"
+        className="w-full rounded-full bg-hop-400 py-3 font-extrabold uppercase tracking-wide text-stout-900 shadow-[0_0_24px_rgb(246_196_58/0.35)] transition hover:bg-hop-300 disabled:opacity-50"
       >
         {saving ? 'Sparar …' : existing ? 'Spara ändring' : 'Skicka betyg'}
       </button>

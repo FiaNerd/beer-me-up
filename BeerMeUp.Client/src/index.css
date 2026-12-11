@@ -25,6 +25,13 @@
   --color-hop-500: #e9a90f;
   --color-hop-600: #c98a06;
 
+  /* Stout: the dark brown background of the hero image */
+  --color-stout-950: #1f1712;
+  --color-stout-900: #2b201a;
+  --color-stout-800: #382a22;
+  --color-stout-700: #4a382d;
+  --color-stout-600: #5e4739;
+
   /* Lagoon: turquoise accent */
   --color-lagoon-50: #e9faf8;
   --color-lagoon-100: #c8f2ed;
@@ -36,10 +43,17 @@
 
 @layer base {
   body {
-    @apply bg-malt-50 font-sans text-malt-900 antialiased;
-    /* Subtle dotted texture, like a coaster */
-    background-image: radial-gradient(circle at 1px 1px, rgb(138 90 51 / 0.08) 1px, transparent 0);
-    background-size: 22px 22px;
+    @apply bg-stout-900 font-sans text-malt-50 antialiased;
+    /* Soft turquoise and golden glows plus a faint dotted texture, like in the hero image */
+    background-image:
+      radial-gradient(circle at 1px 1px, rgb(255 248 230 / 0.05) 1px, transparent 0),
+      radial-gradient(60rem 40rem at 100% 30%, rgb(31 179 166 / 0.10), transparent 70%),
+      radial-gradient(50rem 30rem at 0% 80%, rgb(246 196 58 / 0.07), transparent 70%);
+    background-size: 22px 22px, auto, auto;
+  }
+
+  ::selection {
+    @apply bg-hop-400 text-stout-900;
   }
 }
 

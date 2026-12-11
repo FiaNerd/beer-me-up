@@ -47,7 +47,7 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
     <button
       type="button"
       onClick={onBack}
-      className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-bold text-lagoon-700 shadow-sm ring-1 ring-malt-200 transition hover:ring-lagoon-500"
+      className="mb-6 inline-flex items-center gap-2 rounded-full bg-stout-800 px-4 py-2 font-bold text-lagoon-300 ring-1 ring-white/10 transition hover:text-hop-400 hover:ring-hop-400"
     >
       ← Alla öl
     </button>
@@ -57,7 +57,7 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
     return (
       <section>
         {backButton}
-        <p className="rounded-2xl bg-red-50 p-5 font-semibold text-red-700 ring-1 ring-red-200">
+        <p className="rounded-2xl bg-red-500/10 p-5 font-semibold text-red-200 ring-1 ring-red-400/40">
           Kunde inte hämta ölen: {error}
         </p>
       </section>
@@ -65,7 +65,7 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
   }
 
   if (!beer) {
-    return <p className="animate-pulse py-16 text-center font-heading text-xl text-malt-500">Häller upp …</p>
+    return <p className="animate-pulse py-16 text-center font-heading text-xl text-malt-300">Häller upp …</p>
   }
 
   // The API returns user names, not ids, so the user's own review is found by name
@@ -77,8 +77,8 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
       {backButton}
 
       {/* Beer "label" */}
-      <article className="grid overflow-hidden rounded-[2rem] bg-malt-900 shadow-2xl md:grid-cols-[2fr_3fr]">
-        <div className="bg-linear-to-b from-hop-100 to-hop-400">
+      <article className="grid overflow-hidden rounded-[2rem] bg-stout-800 shadow-[0_30px_80px_-30px_rgb(31_179_166/0.45)] ring-1 ring-white/10 md:grid-cols-[2fr_3fr]">
+        <div className="bg-linear-to-br from-lagoon-700 via-stout-700 to-hop-600">
           <BeerImage
             key={beer.beerId}
             imageUrl={beer.imageUrl}
@@ -93,7 +93,7 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
             <span className="rounded-full bg-lagoon-500 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-white">
               {beer.sort}
             </span>
-            <span className="rounded-full bg-hop-400 px-3 py-1 text-xs font-extrabold text-malt-900">
+            <span className="rounded-full bg-hop-400 px-3 py-1 text-xs font-extrabold text-stout-900">
               {formatAbv(beer.abv)}
             </span>
           </div>
@@ -118,12 +118,12 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
             ))}
           </div>
 
-          <div className="mt-auto flex flex-wrap items-center gap-4 border-t border-malt-700 pt-5">
+          <div className="mt-auto flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
             {beer.averageStars !== null ? (
               <>
                 <span className="font-display text-5xl text-hop-400">{beer.averageStars.toLocaleString('sv-SE')}</span>
                 <div>
-                  <Stars value={beer.averageStars} size="text-2xl" emptyColor="text-malt-700" />
+                  <Stars value={beer.averageStars} size="text-2xl" emptyColor="text-stout-600" />
                   <p className="text-sm text-malt-300">
                     {beer.totalRatings} betyg · {beer.totalReviews} recensioner
                   </p>
@@ -139,17 +139,17 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
       {/* Reviews + rating form */}
       <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
-          <h3 className="mb-5 font-heading text-3xl text-malt-900">Recensioner</h3>
+          <h3 className="mb-5 font-heading text-3xl text-malt-50">Recensioner</h3>
           {error && (
-            <p className="mb-4 rounded-xl bg-red-50 p-3 text-sm font-semibold text-red-700 ring-1 ring-red-200">
+            <p className="mb-4 rounded-xl bg-red-500/10 p-3 text-sm font-semibold text-red-200 ring-1 ring-red-400/40">
               {error}
             </p>
           )}
 
           {reviews.length === 0 ? (
-            <div className="rounded-3xl bg-white p-8 text-center ring-1 ring-malt-200">
-              <p className="font-heading text-xl text-malt-800">Ingen har smakat än</p>
-              <p className="text-malt-500">Bli den första som betygsätter den här ölen!</p>
+            <div className="rounded-3xl bg-stout-800 p-8 text-center ring-1 ring-white/5">
+              <p className="font-heading text-xl text-hop-400">Ingen har smakat än</p>
+              <p className="text-malt-300">Bli den första som betygsätter den här ölen!</p>
             </div>
           ) : (
             <ul className="flex flex-col gap-4">
@@ -158,19 +158,19 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
                 return (
                   <li
                     key={review.ratingId}
-                    className={`rounded-2xl border-l-[6px] bg-white p-5 shadow-sm ring-1 ring-malt-200 ${
+                    className={`rounded-2xl border-l-[6px] bg-stout-800 p-5 ring-1 ring-white/5 ${
                       isOwn ? 'border-lagoon-500' : 'border-hop-400'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-malt-800 font-extrabold text-hop-300">
+                        <span className="grid h-9 w-9 place-items-center rounded-full bg-hop-400 font-extrabold text-stout-900">
                           {review.userName.charAt(0)}
                         </span>
                         <div>
-                          <p className="font-extrabold text-malt-900">
+                          <p className="font-extrabold text-malt-50">
                             {review.userName}
-                            {isOwn && <span className="ml-2 text-xs font-bold text-lagoon-600">(du)</span>}
+                            {isOwn && <span className="ml-2 text-xs font-bold text-lagoon-300">(du)</span>}
                           </p>
                           <Stars value={review.score} size="text-sm" />
                         </div>
@@ -179,16 +179,16 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
                     </div>
 
                     {review.comment ? (
-                      <p className="mt-3 text-malt-800">”{review.comment}”</p>
+                      <p className="mt-3 text-malt-100">”{review.comment}”</p>
                     ) : (
-                      <p className="mt-3 text-sm italic text-malt-300">Ingen kommentar</p>
+                      <p className="mt-3 text-sm italic text-malt-300/70">Ingen kommentar</p>
                     )}
 
                     {isOwn && (
                       <button
                         type="button"
                         onClick={() => handleDelete(review)}
-                        className="mt-3 text-sm font-bold text-red-600 hover:text-red-800"
+                        className="mt-3 text-sm font-bold text-red-300 hover:text-red-200"
                       >
                         Ta bort mitt betyg
                       </button>
