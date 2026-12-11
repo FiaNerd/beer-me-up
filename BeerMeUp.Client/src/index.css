@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts: a beer-label slab for the logo, a friendly serif for headings */
+  --font-display: "Alfa Slab One", Georgia, serif;
+  --font-heading: "Bree Serif", Georgia, serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  /* Malt: browns from dark stout to light foam */
+  --color-malt-50: #fbf6ee;
+  --color-malt-100: #f3e7d5;
+  --color-malt-200: #e6d0b0;
+  --color-malt-300: #c9a77c;
+  --color-malt-500: #8a5a33;
+  --color-malt-700: #5a3720;
+  --color-malt-800: #432817;
+  --color-malt-900: #2e1b0f;
+  --color-malt-950: #1d1009;
+
+  /* Hop: golden beer yellows */
+  --color-hop-100: #fff3c9;
+  --color-hop-200: #fde9a8;
+  --color-hop-300: #fbd96b;
+  --color-hop-400: #f6c43a;
+  --color-hop-500: #e9a90f;
+  --color-hop-600: #c98a06;
+
+  /* Lagoon: turquoise accent */
+  --color-lagoon-50: #e9faf8;
+  --color-lagoon-100: #c8f2ed;
+  --color-lagoon-300: #6fd8cc;
+  --color-lagoon-500: #1fb3a6;
+  --color-lagoon-600: #158f85;
+  --color-lagoon-700: #10716a;
+}
+
+@layer base {
+  body {
+    @apply bg-malt-50 font-sans text-malt-900 antialiased;
+    /* Subtle dotted texture, like a coaster */
+    background-image: radial-gradient(circle at 1px 1px, rgb(138 90 51 / 0.08) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+/* Bubbles rising in the header */
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-220px) scale(1);
+    opacity: 0;
+  }
+}
+
+.bubble {
+  position: absolute;
+  bottom: 0;
+  border-radius: 9999px;
+  background: rgb(255 248 230 / 0.6);
+  animation: rise linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+    opacity: 0;
+  }
+}
