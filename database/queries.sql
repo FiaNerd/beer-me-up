@@ -143,3 +143,12 @@ WHERE rating_id = 5
 DELETE FROM Rating
 WHERE rating_id = 5
   AND user_id = 1;
+
+
+-- REPORT: Number of ratings per year
+SELECT YEAR(created_at)      AS rating_year,
+       COUNT(*)              AS total_ratings,
+       ROUND(AVG(score), 2)  AS average_score
+FROM Rating
+GROUP BY YEAR(created_at)
+ORDER BY rating_year;
