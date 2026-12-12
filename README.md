@@ -2,8 +2,12 @@
 
 Beer Me Up is an app for beer lovers where users can browse and search beers from breweries at Brewskival 2024, see details and flavours, and rate beers with 1–5 stars and a comment. Users can edit and delete their own ratings. The beer catalogue is managed by an administrator.
 
-The focus of the project is the MySQL database: the schema, the views, the test data and the SQL queries. The C# API runs all SQL explicitly (no ORM) with parameterized queries, and the React frontend shows the result in the browser. 
+The focus of the project is the MySQL database: the schema, the views, the test data and the SQL queries. The C# API runs all SQL explicitly (no ORM) with parameterized queries, and the React frontend shows the result in the browser.
 
+```
+    React frontend  →  C# .NET 8 API  →  MySQL 8.0 (Docker)
+    localhost:5173     localhost:5075     localhost:3308
+```
 
 ## ER-diagram
 
@@ -55,6 +59,25 @@ erDiagram
         datetime created_at "default CURRENT_TIMESTAMP"
     }
 ```
+
+## Submission files
+
+| Required             | File in this project                                             |
+| -------------------- | ---------------------------------------------------------------- |
+| schema.sql           | `database/init/01_schema.sql`                                    |
+| data.sql             | `database/init/02_data.sql`                                      |
+| queries.sql          | `database/queries.sql`                                           |
+| app/                 | `BeerMeUp.Api/` (C# API) and `BeerMeUp.Client/` (React frontend) |
+| database-diagram.png | `database-diagram.png` (also shown at the top of this README)    |
+| README.md            | `README.md`                                                      |
+| reflektion.pdf       | Submitted separately in the zip file                             |
+
+`database/init/03_user.sql` creates the app user with limited privileges (least privilege).
+The SQL files have number prefixes because MySQL runs the files in `database/init/` in alphabetical order.
+
+> **Note:** The assignment asks for an `app/` folder. In this project the application code is split into
+> two folders instead: `BeerMeUp.Api/` (the C# API that connects to MySQL) and `BeerMeUp.Client/`
+> (the React frontend). Together they are the `app/` part of the assignment.
 
 # Instalation
 
