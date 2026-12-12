@@ -79,13 +79,15 @@ The SQL files have number prefixes because MySQL runs the files in `database/ini
 > two folders instead: `BeerMeUp.Api/` (the C# API that connects to MySQL) and `BeerMeUp.Client/`
 > (the React frontend). Together they are the `app/` part of the assignment.
 
-## Tech stack 
-| Part       | Technology                                                           |
-| -----------| -------------------------------------------------------------------- |
-| Database   | `MySQL 8.0 in Docker (Docker Compose)`                               |
-| Backend    | `C# .NET 8 Minimal API, MySqlConnector (plain SQL, no ORM), Swagger` |
-| Frontend   | `React 19, TypeScript, Vite, Tailwind CSS v4, axios`                 |
-| Tools      | `DBeaver (SQL client), Git / GitHub`                                 |
+## Tech stack
+
+| Part     | Technology                                                         |
+| -------- | ------------------------------------------------------------------ |
+| Database | MySQL 8.0 in Docker (Docker Compose)                               |
+| Backend  | C# .NET 8 Minimal API, MySqlConnector (plain SQL, no ORM), Swagger |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, axios                 |
+| Tools    | DBeaver (SQL client), Git / GitHub                                 |
+
 
 ## Project stracture
 
@@ -116,15 +118,57 @@ beer-me-up/
         └── components/               # Hero, TopBeers, BeerList, BeerCard, Pagination, BeerDetailsView, RatingForm …
 ```
 
-# Instalation
+## Getting started
 
-## Container - Docker
+You need Docker Desktop, the .NET 8 SDK and Node.js 20+. Run all commands from the project root.
 
-## For backend
+1. Create the `.env` file and choose your own passwords (`.env` is not committed to Git):
 
-## Frontend
+```bash
+cp .env.example .env
+```
 
-For installing dependencies
-npm install or npm
-npm run build
+2. Start the database. The first time, the files in `database/init/` create the database with tables, views and test data:
+
+```bash
+docker compose up -d
+```
+
+Wait until `docker ps` shows `beermeup-mysql` as **(healthy)**.
+
+3. Start the API (terminal 1):
+
+```bash
+cd BeerMeUp.Api
+dotnet run --launch-profile http
+```
+
+> [!NOTE]
+> The API runs on http://localhost:5075. Swagger: http://localhost:5075/swagger
+
+4. Start the frontend (terminal 2):
+
+```bash
+cd BeerMeUp.Client
+npm install
 npm run dev
+```
+
+Open http://localhost:5173 🍻
+
+Pick a user in the top right corner to simulate being logged in. **NyfikenNisse** and **TörstigaTova** have no ratings yet.
+
+Reset the database (fresh test data, or after changing `database/init/`):
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+> [!TIP]
+> If the page says "Kunde inte hämta öl" (error 502), the API is not running on port 5075.
+
+> [!NOTE]
+> Docker, the API and the frontend need to run at the same time, since this is a local project.
+
+
