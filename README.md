@@ -172,3 +172,17 @@ docker compose up -d
 > Docker, the API and the frontend need to run at the same time, since this is a local project.
 
 
+## API endpoints
+
+| Method | Endpoint                                | Description                                          |
+| ------ | --------------------------------------- | ---------------------------------------------------- |
+| GET    | `/beers?search=&page=1&pageSize=10`     | List of beers, optionally filtered by search         |
+| GET    | `/beers/count?search=`                  | Number of beers (for pagination)                     |
+| GET    | `/beers/top?limit=5`                    | Top rated beers (at least 3 ratings)                 |
+| GET    | `/beers/{id}`                           | One beer with flavours                               |
+| GET    | `/beers/{id}/reviews?page=1&pageSize=5` | Reviews of a beer, newest first                      |
+| GET    | `/flavours`                             | All flavours                                         |
+| POST   | `/ratings`                              | Create a rating `{ userId, beerId, score, comment }` |
+| PUT    | `/ratings/{id}`                         | Update your own rating `{ userId, score, comment }`  |
+| DELETE | `/ratings/{id}?userId=`                 | Delete your own rating                               |
+
