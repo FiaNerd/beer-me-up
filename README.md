@@ -79,6 +79,14 @@ The SQL files have number prefixes because MySQL runs the files in `database/ini
 > two folders instead: `BeerMeUp.Api/` (the C# API that connects to MySQL) and `BeerMeUp.Client/`
 > (the React frontend). Together they are the `app/` part of the assignment.
 
+## Tech stack 
+| Part       | Technology                                                           |
+| -----------| -------------------------------------------------------------------- |
+| Database   | `MySQL 8.0 in Docker (Docker Compose)`                               |
+| Backend    | `C# .NET 8 Minimal API, MySqlConnector (plain SQL, no ORM), Swagger` |
+| Frontend   | `React 19, TypeScript, Vite, Tailwind CSS v4, axios`                 |
+| Tools      | `DBeaver (SQL client), Git / GitHub`                                 |
+
 ## Project stracture
 
 ```
