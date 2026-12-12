@@ -62,15 +62,15 @@ erDiagram
 
 ## Submission files
 
-| Required             | File in this project                                             |
-| -------------------- | ---------------------------------------------------------------- |
-| schema.sql           | `database/init/01_schema.sql`                                    |
-| data.sql             | `database/init/02_data.sql`                                      |
-| queries.sql          | `database/queries.sql`                                           |
-| app/                 | `BeerMeUp.Api/` (C# API) and `BeerMeUp.Client/` (React frontend) |
-| database-diagram.png | `database-diagram.png` (also shown at the top of this README)    |
-| README.md            | `README.md`                                                      |
-| reflektion.pdf       | Submitted separately in the zip file                             |
+| Required             | File in this project                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------- |
+| schema.sql           | `database/init/01_schema.sql`                                                          |
+| data.sql             | `database/init/02_data.sql`                                                            |
+| queries.sql          | `database/queries.sql`                                                                 |
+| app/                 | `BeerMeUp.Api/` (C# API) and `BeerMeUp.Client/` (React frontend)                       |
+| database-diagram.png | Submitted separately in the zip file (also shown as Mermaid at the top of this README) |
+| README.md            | `README.md`                                                                            |
+| reflektion.pdf       | Submitted separately in the zip file                                                   |
 
 `database/init/03_user.sql` creates the app user with limited privileges (least privilege).
 The SQL files have number prefixes because MySQL runs the files in `database/init/` in alphabetical order.
@@ -78,6 +78,35 @@ The SQL files have number prefixes because MySQL runs the files in `database/ini
 > **Note:** The assignment asks for an `app/` folder. In this project the application code is split into
 > two folders instead: `BeerMeUp.Api/` (the C# API that connects to MySQL) and `BeerMeUp.Client/`
 > (the React frontend). Together they are the `app/` part of the assignment.
+
+## Project stracture
+
+```
+beer-me-up/
+├── compose.yml                       # MySQL container
+├── .env.example                      # Template for passwords (copy to .env)
+├── README.md
+├── database/
+│   ├── init/                         # Runs automatically the first time the database is created
+│   │   ├── 01_schema.sql             # Tables, constraints, index and views
+│   │   ├── 02_data.sql               # Test data
+│   │   └── 03_user.sql               # App user with limited privileges
+│   └── queries.sql                   # All SQL queries used by the app, with comments
+├── BeerMeUp.Api/                     # C# .NET 8 API
+│   ├── Program.cs                    # Endpoints, validation and error handling
+│   ├── appsettings.Development.json  # Connection string
+│   ├── Models/                       # BeerOverview, BeerDetails, Brewery, Flavour, Review
+│   ├── Dtos/                         # CreateRatingRequest, UpdateRatingRequest
+│   └── Repositories/                 # BeerRepository, RatingRepository, FlavourRepository (all SQL)
+└── BeerMeUp.Client/                  # React + TypeScript frontend
+    ├── vite.config.ts                # Forwards /api to the C# API
+    ├── public/img/                   # Beer photos, hero images and fallback glasses
+    └── src/
+        ├── api.ts                    # All calls to the API (axios)
+        ├── types.ts                  # Types matching the API's JSON
+        ├── App.tsx                   # The page: header, hero, lists and footer
+        └── components/               # Hero, TopBeers, BeerList, BeerCard, Pagination, BeerDetailsView, RatingForm …
+```
 
 # Instalation
 
