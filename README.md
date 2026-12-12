@@ -186,3 +186,10 @@ docker compose up -d
 | PUT    | `/ratings/{id}`                         | Update your own rating `{ userId, score, comment }`  |
 | DELETE | `/ratings/{id}?userId=`                 | Delete your own rating                               |
 
+
+## Security
+
+- **Limited database permissions (Least privilege):** The application does not connect as `root`. Instead, it uses a dedicated `beermeup_app` user that only has permission to read data and insert new rows into the `Rating` table.
+- **SQL injection protection:** All SQL queries use parameterized inputs (`@beerId`, `@search`, etc.) rather than concatenating user input directly into query strings.
+- **Database-level validation (Data integrity):** Constraints such as `FOREIGN KEY`, `UNIQUE`, and `CHECK` ensure that invalid or orphaned data cannot be saved in the database.
+- **Credential handling:** Sensitive passwords are stored in a local `.env` file (excluded from Git). For local development convenience, the `beermeup_app` credentials are included in `03_user.sql` and `appsettings.Development.json`.
