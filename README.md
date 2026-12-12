@@ -3,6 +3,7 @@
 Beer Me Up is an app for beer lovers where users can browse and search beers from breweries at Brewskival 2024, see details and flavours, and rate beers with 1–5 stars and a comment. Users can edit and delete their own ratings. The beer catalogue is managed by an administrator.
 
 ## ER-diagram
+
 ```mermaid
 erDiagram
     Brewery ||--o{ Beer : "1 : 0..*"
@@ -18,17 +19,18 @@ erDiagram
 
     Brewery {
         int brewery_id PK
-        varchar name UK
-        varchar country UK
+        varchar name UK "composite UK (name, country)"
+        varchar country UK "composite UK (name, country)"
     }
 
     Beer {
         int beer_id PK
-        int brewery_id FK
-        varchar name
+        int brewery_id FK, UK "composite UK (brewery_id, name)"
+        varchar name UK "composite UK (brewery_id, name)"
         varchar sort
-        decimal abv
-        text description
+        decimal abv "CHECK >= 0"
+        text description "nullable"
+        varchar image_url "nullable"
     }
 
     Flavour {
@@ -43,10 +45,23 @@ erDiagram
 
     Rating {
         int rating_id PK
-        int user_id FK
-        int beer_id FK
+        int user_id FK, UK "composite UK (user_id, beer_id)"
+        int beer_id FK, UK "composite UK (user_id, beer_id)"
         tinyint score "unsigned, 1-5"
-        varchar comment
-        datetime created_at
+        varchar comment "nullable, max 500"
+        datetime created_at "default CURRENT_TIMESTAMP"
     }
 ```
+
+# Instalation
+
+## Container - Docker
+
+## For backend
+
+## Frontend
+
+For installing dependencies
+npm install or npm
+npm run build
+npm run dev
