@@ -4,10 +4,10 @@ services:
     container_name: beermeup-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
       MYSQL_DATABASE: BeerMeUpDB
-      MYSQL_USER: ${MYSQL_USER:-beeruser}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-beerpassword}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     ports:
       - "127.0.0.1:3308:3306"
     volumes:

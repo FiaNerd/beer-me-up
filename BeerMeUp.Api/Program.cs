@@ -2,12 +2,25 @@ using BeerMeUp.Api.Dtos;
 using BeerMeUp.Api.Repositories;
 using MySqlConnector;
 
+var envPath = Path.Combine(Directory.GetCurrentDirectory(), "..", ".env");
+if (File.Exists(envPath))
+{
+    foreach (var line in File.ReadAllLines(envPath))
+    {
+        if (string.IsNullOrWhiteSpace(line) || line.TrimStart().StartsWith('#')) continue;
+        var parts = line.Split('=', 2);
+        if (parts.Length == 2)
+            Environment.SetEnvironmentVariable(parts[0].Trim(), parts[1].Trim().Trim('"'));
+    }
+}
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Database connection (reads "BeerMeUpDB" from appsettings.Development.json)
+// Database connection (reads "BeerMeUpDB" from .env / configuration)
 builder.Services.AddMySqlDataSource(builder.Configuration.GetConnectionString("BeerMeUpDB")!);
 
 // Repositories
