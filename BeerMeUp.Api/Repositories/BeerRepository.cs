@@ -39,7 +39,7 @@ public class BeerRepository
     }
 
     // GET TOP BEERS: ranked by average stars.
-    // Only beers with at least @minRatings ratings count, so one single 5-star rating can't top the list.
+    // Get top rated beers (minimum 3 ratings required)
     public async Task<List<BeerOverview>> GetTopAsync(int limit, int minRatings)
     {
         string sql = $"""
@@ -57,6 +57,7 @@ public class BeerRepository
 
         return await ReadBeersAsync(command);
     }
+
 
     // Search filter shared by SearchAsync and CountAsync, so the list and the count always match
     private const string SearchFilter = """
@@ -87,8 +88,12 @@ public class BeerRepository
 
         await using var connection = await _dataSource.OpenConnectionAsync();
         await using var command = new MySqlCommand(sql, connection);
+
         if (hasSearch)
-            command.Parameters.AddWithValue("@search", search);
+        {
+            command.Parameters.AddWithValue("@search", CleanSearch(search!));
+        }
+
 
         // COUNT(*) returns a BIGINT (long), so it is converted to int
         var result = await command.ExecuteScalarAsync();
@@ -108,7 +113,7 @@ public class BeerRepository
 
         await using var connection = await _dataSource.OpenConnectionAsync();
         await using var command = new MySqlCommand(sql, connection);
-        command.Parameters.AddWithValue("@search", search);
+        command.Parameters.AddWithValue("@search", CleanSearch(search!));
         command.Parameters.AddWithValue("@limit", pageSize);
         command.Parameters.AddWithValue("@offset", (page - 1) * pageSize);
 
@@ -181,5 +186,10 @@ public class BeerRepository
         beer.TotalRatings = reader.GetInt64("total_ratings");
         beer.TotalReviews = reader.GetInt64("total_reviews");
     }
+
+    // Prevents %, _ and \ from acting as special search symbols in SQL LIKE
+    private static string CleanSearch(string search) =>
+        search.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
+
 
 }
