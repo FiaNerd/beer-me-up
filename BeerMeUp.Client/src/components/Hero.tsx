@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
 
 type Props = {
   onExplore: () => void
@@ -22,8 +21,9 @@ export function Hero({ onExplore, onSearch, onClear }: Props) {
     onExplore()
   }
 
-  function handleSubmit(event: FormEvent) {
+  function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
+
     onSearch(input.trim())
   }
 
@@ -46,7 +46,7 @@ export function Hero({ onExplore, onSearch, onClear }: Props) {
         <button
           type="button"
           onClick={handleExplore}
-          className="cursor-pointer rounded-full bg-hop-400 px-[1.4em] py-[0.75em] font-extrabold uppercase tracking-wide text-malt-900 shadow-[0_0_24px_rgba(251,180,14,0.45)] transition hover:-translate-y-0.5 hover:bg-hop-300 hover:shadow-[0_0_32px_rgba(251,180,14,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lagoon-400"
+          className="cursor-pointer rounded-full bg-hop-400 px-[1.4em] py-[0.75em] font-extrabold uppercase tracking-wide text-malt-900 shadow-[0_0_24px_rgba(251,180,14,0.45)] transition hover:-translate-y-0.5 hover:bg-hop-300 hover:shadow-[0_0_32px_rgba(251,180,14,0.7)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lagoon-400 hover:cursor-pointer"
         >
           Explore beers →
         </button>

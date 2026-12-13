@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
 import { getBeerCount, getBeers } from '../api'
-import type { BeerOverview } from '../types'
+import type { BeerOverview } from '../types/types'
 import { BeerCard } from './BeerCard'
 import { Pagination } from './Pagination'
 
@@ -71,8 +70,9 @@ export function BeerList({ onSelect, searchRequest }: Props) {
     runSearch(search === term ? '' : term)
   }
 
-  function handleSubmit(event: FormEvent) {
+  function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
+
     runSearch(input)
   }
 
@@ -112,7 +112,7 @@ export function BeerList({ onSelect, searchRequest }: Props) {
         />
         <button
           type="submit"
-          className="m-1.5 rounded-full bg-hop-400 px-6 py-2.5 font-extrabold text-stout-900 transition hover:bg-hop-300"
+          className="m-1.5 rounded-full bg-hop-400 px-6 py-2.5 font-extrabold text-stout-900 transition hover:bg-hop-300 hover:cursor-pointer"
         >
           Sök
         </button>
@@ -129,7 +129,7 @@ export function BeerList({ onSelect, searchRequest }: Props) {
             className={`rounded-full px-3 py-1 font-bold ring-1 transition ${
               search === term
                 ? 'bg-lagoon-500 text-white ring-lagoon-400'
-                : 'bg-lagoon-500/10 text-lagoon-300 ring-lagoon-500/40 hover:bg-lagoon-500/25'
+                : 'bg-lagoon-500/10 text-lagoon-300 ring-lagoon-500/40 hover:bg-lagoon-500/25 hover:cursor-pointer'
             }`}
           >
             {term}

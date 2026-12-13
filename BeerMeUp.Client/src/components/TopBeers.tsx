@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getTopBeers } from '../api'
 import { formatAbv } from '../format'
-import type { BeerOverview } from '../types'
+import type { BeerOverview } from '../types/types'
 import { BeerImage } from './BeerImage'
 import { Stars } from './Stars'
 
@@ -45,7 +45,7 @@ export function TopBeers({ onSelect }: Props) {
             <button
               type="button"
               onClick={() => onSelect(beer.beerId)}
-              className={`group flex w-full items-center gap-4 rounded-2xl bg-stout-800 p-3 pr-5 text-left ring-1 transition hover:-translate-y-0.5 hover:ring-hop-400/60 md:gap-6 ${
+              className={`group flex w-full items-center gap-4 rounded-2xl bg-stout-800 p-3 pr-5 text-left ring-1 transition hover:-translate-y-0.5 hover:ring-hop-400/60 md:gap-6 hover:cursor-pointer ${
                 index === 0 ? 'ring-hop-400/50' : 'ring-white/5'
               }`}
             >

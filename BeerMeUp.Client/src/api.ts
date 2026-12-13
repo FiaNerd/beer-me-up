@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { BeerDetails, BeerOverview, Review } from './types'
+import type { BeerDetails, BeerOverview, Review } from './types/types'
 
 // One axios instance for the whole app.
 // All calls go to /api/..., which Vite forwards to the API (see vite.config.ts).

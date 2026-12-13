@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { deleteRating, getBeer, getReviews } from '../api'
 import { formatAbv, formatDate } from '../format'
-import type { BeerDetails, Review, User } from '../types'
+import type { BeerDetails, Review, User } from '../types/types'
 import { BeerImage } from './BeerImage'
 import { RatingForm } from './RatingForm'
 import { Stars } from './Stars'
@@ -188,7 +188,7 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
                       <button
                         type="button"
                         onClick={() => handleDelete(review)}
-                        className="mt-3 text-sm font-bold text-red-300 hover:text-red-200"
+                        className="mt-3 text-sm font-bold text-red-300 hover:text-red-200 hover:cursor-pointer"
                       >
                         Ta bort mitt betyg
                       </button>

@@ -1,7 +1,6 @@
 import { useState } from 'react'
-import type { FormEvent } from 'react'
 import { createRating, updateRating } from '../api'
-import type { Review, User } from '../types'
+import type { Review, User } from '../types/types'
 
 const MAX_COMMENT_LENGTH = 500
 
@@ -20,8 +19,9 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  async function handleSubmit(event: FormEvent) {
+  async function handleSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
+
     if (score < 1) {
       setError('Välj ett betyg mellan 1 och 5.')
       return
@@ -62,7 +62,7 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
             aria-label={`${value} av 5`}
             onClick={() => setScore(value)}
             onMouseEnter={() => setHover(value)}
-            className={`text-4xl leading-none transition hover:scale-125 ${
+            className={`text-4xl leading-none transition hover:scale-125 hover:cursor-pointer ${
               value <= shown ? 'text-hop-400 drop-shadow-[0_0_6px_rgb(246_196_58/0.6)]' : 'text-stout-600'
             }`}
           >
@@ -92,7 +92,7 @@ export function RatingForm({ beerId, user, existing, onSaved }: Props) {
       <button
         type="submit"
         disabled={saving}
-        className="w-full rounded-full bg-hop-400 py-3 font-extrabold uppercase tracking-wide text-stout-900 shadow-[0_0_24px_rgb(246_196_58/0.35)] transition hover:bg-hop-300 disabled:opacity-50"
+        className="w-full rounded-full bg-hop-400 py-3 font-extrabold uppercase tracking-wide text-stout-900 shadow-[0_0_24px_rgb(246_196_58/0.35)] transition hover:bg-hop-300 disabled:opacity-50 hover:cursor-pointer"
       >
         {saving ? 'Sparar …' : existing ? 'Spara ändring' : 'Skicka betyg'}
       </button>

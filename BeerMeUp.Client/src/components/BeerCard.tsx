@@ -1,4 +1,4 @@
-import type { BeerOverview } from '../types'
+import type { BeerOverview } from '../types/types'
 import { formatAbv } from '../format'
 import { BeerImage } from './BeerImage'
 import { Stars } from './Stars'
@@ -13,10 +13,9 @@ export function BeerCard({ beer, onSelect }: Props) {
     <button
       type="button"
       onClick={() => onSelect(beer.beerId)}
-      className="group flex flex-col overflow-hidden rounded-3xl bg-stout-800 text-left ring-1 ring-white/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_-15px_rgb(246_196_58/0.35)] hover:ring-hop-400/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-lagoon-400"
+      className="group flex flex-col overflow-hidden rounded-3xl bg-stout-800 text-left ring-1 ring-white/5 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_20px_50px_-15px_rgb(246_196_58/0.35)] hover:ring-hop-400/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-lagoon-400 hover:cursor-pointer"
     >
-      {/* Photo with a dark fade at the bottom so the badges are readable */}
-      <div className="relative overflow-hidden bg-linear-to-br from-lagoon-700 via-stout-700 to-hop-600">
+      <div className="relative overflow-hidden bg-linear-to-br from-lagoon-700 via-stout-700 to-hop-600 ">
         <BeerImage
           key={beer.beerId}
           imageUrl={beer.imageUrl}

@@ -1,4 +1,4 @@
-import type { User } from './types'
+import type { User } from './types/types'
 
 // The app has no login, so the users from the seed data (02_data.sql)
 // are listed here. Choosing one in the header simulates being logged in.
