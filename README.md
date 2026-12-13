@@ -18,6 +18,7 @@ The focus of the project is the MySQL database: the schema, the views, the test 
 - [API endpoints](#api-endpoints)
 - [Security](#security)
 - [How this project was built](#how-this-project-was-built)
+- [Sources](#sources)
 
 ## ER-diagram
 
@@ -205,7 +206,7 @@ docker compose up -d
 
 ## Security
 
-* **Secret Management (Zero Hardcoded Passwords):** All database credentials and connection strings are stored in `.env` (excluded from Git via `.gitignore`). Docker automatically creates the `beermeup_app` user from `.env` on startup, and `Program.cs` loads the connection string from `.env` at runtime—meaning no passwords exist in `appsettings.Development.json`, `03_user.sql`,…meaning no passwords are stored in `appsettings.Development.json`, `03_user.sql` or any other current source file..
+* **Secret Management:** All database credentials and the connection string are stored in `.env` (excluded from Git via `.gitignore`). Docker creates the `beermeup_app` user from `.env` on startup, and `Program.cs` loads the connection string from `.env` at runtime. No passwords are stored in `appsettings.Development.json`, `03_user.sql` or any other current source file.
 * **Least Privilege (`REVOKE` & `GRANT`):** The C# API connects using the dedicated `beermeup_app` user instead of `root`. In `03_user.sql`, default privileges are first revoked (`REVOKE ALL PRIVILEGES`) and then strictly limited to `SELECT` across the database and `INSERT`, `UPDATE`, and `DELETE` **only** on the `Rating` table. Administrative tasks (such as adding beers or breweries) require logging in as `root`.
 * **SQL Injection Protection:** All SQL queries in the C# repositories use parameterized commands (`MySqlParameter`), ensuring user input is strictly treated as data rather than executable SQL.
 * **Referential Integrity & Constraints:** Foreign keys (`ON DELETE RESTRICT` / `CASCADE`), `CHECK` constraints (`abv >= 0`, `score BETWEEN 1 AND 5`), and composite `UNIQUE` keys enforce data integrity directly at the database level.
@@ -224,3 +225,17 @@ docker compose up -d
 ### Development Workflow & AI Disclosure
 * **Version Control:** Developed iteratively using Git feature branches and small, focused commits.
 * **AI Usage:** All core database design, SQL logic, views, reports, and C# backend architecture were written by me. I used an AI assistant as a **sounding board** to discuss concepts, review my code, and generate mock data. The optional frontend (React, TypeScript, Tailwind CSS) was generated with AI assistance solely as a visual demo layer outside the core assignment scope.
+
+
+## Sources
+
+- Course material, Databasteknik (Jensen DevOps M26)
+- [DataCamp – SQL courses](https://www.datacamp.com/)
+- [W3Schools – SQL Tutorial](https://www.w3schools.com/sql/default.asp)
+- [MySQL 8.0 Reference Manual](https://dev.mysql.com/doc/refman/8.0/en/)
+- [MySqlConnector documentation](https://mysqlconnector.net/)
+- [Minimal APIs in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis)
+- [Mermaid ER diagrams](https://mermaid.js.org/syntax/entityRelationshipDiagram.html)
+- [Docker Compose documentation](https://docs.docker.com/compose/)
+- [React](https://react.dev/), [Vite](https://vite.dev/) and [Tailwind CSS](https://tailwindcss.com/docs)
+- Claude (AI assistant), used as described in *AI Usage* above
