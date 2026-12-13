@@ -220,6 +220,7 @@ docker compose up -d
 4. **SQL Queries & Reports:** Wrote and verified all application queries and analytical reports (`GROUP BY`, `HAVING`, aggregates) in DBeaver (`queries.sql`).
 5. **C# Backend API:** Built the core API incrementally—one repository at a time—using explicit SQL, parameterized queries, and input validation.
 6. **Frontend (Bonus Demo):** Added a simple web interface to visually demonstrate the API endpoints in a browser.
+7. **Cross-Platform Tested:** Verified to build and run cleanly from a fresh setup on both **macOS** and **Windows** (Docker Desktop, .NET 8 SDK, and Node.js).
 
 
 ### Development Workflow & AI Disclosure
