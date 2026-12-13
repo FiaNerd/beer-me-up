@@ -48,25 +48,38 @@ export default function App() {
       {/* Sticky top bar with a glassy blur */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-stout-900/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-3">
-          <button type="button" onClick={goHome} className="flex items-center gap-3 text-left">
+          <button type="button" onClick={goHome} className="flex items-center gap-3 text-left hover:cursor-pointer">
             <img src="/img/glasses/ipa.svg" alt="" className="h-11 w-9 drop-shadow-[0_0_10px_rgb(246_196_58/0.5)]" />
             <span className="font-display text-2xl tracking-wide text-hop-400 md:text-3xl">Beer Me Up</span>
           </button>
 
-          <label className="flex items-center gap-3 rounded-full bg-stout-950/60 py-1 pl-4 pr-1 ring-1 ring-white/10">
+                    <label className="flex items-center gap-3 rounded-full bg-stout-950/60 py-1 pl-4 pr-1 ring-1 ring-white/10">
             <span className="hidden text-sm font-semibold text-malt-300 sm:inline">Inloggad som</span>
-            <select
-              value={userId}
-              onChange={(event) => setUserId(Number(event.target.value))}
-              className="rounded-full bg-lagoon-500 px-4 py-1.5 font-extrabold text-white focus:outline-none focus:ring-2 focus:ring-hop-400"
-            >
-              {users.map((u) => (
-                <option key={u.id} value={u.id} className="bg-stout-900">
-                  {u.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                value={userId}
+                onChange={(event) => setUserId(Number(event.target.value))}
+                className="appearance-none rounded-full bg-lagoon-500 py-1.5 pl-4 pr-9 font-extrabold text-white hover:cursor-pointer focus:outline-none focus:ring-2 focus:ring-hop-400"
+              >
+                {users.map((u) => (
+                  <option key={u.id} value={u.id} className="bg-stout-900">
+                    {u.name}
+                  </option>
+                ))}
+              </select>
+              {/* Egen pil med luft till höger */}
+              <svg
+                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2.5}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
           </label>
+
         </div>
       </header>
 
