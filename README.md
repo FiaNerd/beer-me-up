@@ -208,6 +208,7 @@ docker compose up -d
 
 * **Secret Management:** All database credentials and the connection string are stored in `.env` (excluded from Git via `.gitignore`). Docker creates the `beermeup_app` user from `.env` on startup, and `Program.cs` loads the connection string from `.env` at runtime. No passwords are stored in `appsettings.Development.json`, `03_user.sql` or any other current source file.
 * **Least Privilege (`REVOKE` & `GRANT`):** The C# API connects using the dedicated `beermeup_app` user instead of `root`. In `03_user.sql`, default privileges are first revoked (`REVOKE ALL PRIVILEGES`) and then strictly limited to `SELECT` across the database and `INSERT`, `UPDATE`, and `DELETE` **only** on the `Rating` table. Administrative tasks (such as adding beers or breweries) require logging in as `root`.
+* **Safe Search Input:** `%`, `_` and `\` in the search text are escaped (`CleanSearch` in `BeerRepository.cs`), so they are searched as normal characters instead of acting as `LIKE` wildcards.
 * **SQL Injection Protection:** All SQL queries in the C# repositories use parameterized commands (`MySqlParameter`), ensuring user input is strictly treated as data rather than executable SQL.
 * **Referential Integrity & Constraints:** Foreign keys (`ON DELETE RESTRICT` / `CASCADE`), `CHECK` constraints (`abv >= 0`, `score BETWEEN 1 AND 5`), and composite `UNIQUE` keys enforce data integrity directly at the database level.
 
