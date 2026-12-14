@@ -154,7 +154,7 @@ export function BeerList({ onSelect, searchRequest }: Props) {
           <button
             type="button"
             onClick={() => runSearch('')}
-            className="font-bold text-lagoon-300 underline decoration-2 underline-offset-4 hover:text-lagoon-100"
+            className="font-bold text-lagoon-300 underline decoration-2 underline-offset-4 hover:text-lagoon-100 hover:cursor-pointer"
           >
             Visa alla öl
           </button>

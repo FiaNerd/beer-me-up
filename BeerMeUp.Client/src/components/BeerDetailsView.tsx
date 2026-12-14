@@ -47,7 +47,7 @@ export function BeerDetailsView({ beerId, user, onBack }: Props) {
     <button
       type="button"
       onClick={onBack}
-      className="mb-6 inline-flex items-center gap-2 rounded-full bg-stout-800 px-4 py-2 font-bold text-lagoon-300 ring-1 ring-white/10 transition hover:text-hop-400 hover:ring-hop-400"
+      className="mb-6 inline-flex items-center gap-2 rounded-full bg-stout-800 px-4 py-2 font-bold text-lagoon-300 ring-1 ring-white/10 transition hover:text-hop-400 hover:ring-hop-400 hover:cursor-pointer"
     >
       ← Alla öl
     </button>
