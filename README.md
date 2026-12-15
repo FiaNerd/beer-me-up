@@ -71,6 +71,13 @@ erDiagram
     }
 ```
 
+### Relationships
+
+- **Brewery 1 – N Beer:** a brewery can have many beers, but a beer belongs to exactly one brewery.
+- **Beer N – M Flavour:** solved with the junction table `BeerFlavour`.
+- **BeerUser N – M Beer:** solved with `Rating`, which also stores the score, comment and date.
+  `UNIQUE (user_id, beer_id)` makes sure that each user can only rate a beer once.
+
 ## Submission files
 
 | Required             | File in this project                                                                   |
