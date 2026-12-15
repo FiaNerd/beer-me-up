@@ -126,6 +126,30 @@ ORDER BY average_stars DESC, total_ratings DESC, beer_id ASC
 LIMIT 5 OFFSET 0;
 
 
+-- CREATE Rating: Add a new rating and comment
+INSERT INTO Rating (user_id, beer_id, score, comment)
+VALUES (11, 20, 5, 'Fresh and very sour!');
+
+
+-- UPDATE Rating: possible to edit users comment and rating
+UPDATE Rating
+SET score = 5,
+    comment = 'It is good, but the aftertaste was not really my favourite'
+WHERE rating_id = 5
+  AND user_id = 1;
+
+
+-- DELETE Rating: delete rating and the comment 
+DELETE FROM Rating
+WHERE rating_id = 5
+  AND user_id = 1;
+
+
+
+-- =========================================================
+-- REPORTS: GROUP BY with aggregate functions
+-- =========================================================
+
 -- REPORT: Overall rating statistics
 SELECT
     COUNT(*)                AS total_ratings,
@@ -149,26 +173,7 @@ HAVING COUNT(r.rating_id) >= 3
 ORDER BY average_stars DESC;
 
 
--- CREATE Rating: Add a new rating and comment
-INSERT INTO Rating (user_id, beer_id, score, comment)
-VALUES (11, 20, 5, 'Fresh and very sour!');
-
-
--- UPDATE Rating: possible to edit users comment and rating
-UPDATE Rating
-SET score = 5,
-    comment = 'It is good, but the aftertaste was not really my favourite'
-WHERE rating_id = 5
-  AND user_id = 1;
-
-
--- DELETE Rating: delete rating and the comment 
-DELETE FROM Rating
-WHERE rating_id = 5
-  AND user_id = 1;
-
-
--- REPORT: Number of ratings per year
+-- REPORT: Number of ratings per year (test data has dates on both sides of the year boundary)
 SELECT YEAR(created_at)      AS rating_year,
        COUNT(*)              AS total_ratings,
        ROUND(AVG(score), 2)  AS average_score
